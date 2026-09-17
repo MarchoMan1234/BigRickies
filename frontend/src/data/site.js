@@ -10,6 +10,7 @@ export const BUSINESS = {
   reviewCount: 6,
   hours: "Mon – Sat, 7am – 6pm",
   abn: "26 148 964 504",
+  reviewUrl: "https://g.page/r/CTXzJezn1bGfEBM/review?utm_source=gbp&utm_medium=reviews&utm_campaign=qr",
 };
 
 export const IMAGES = {

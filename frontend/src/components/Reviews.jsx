@@ -20,10 +20,15 @@ export const Reviews = () => (
         eyebrow="Google reviews"
         lines={["Rated 5.0 by", <>Bendigo <span className="text-brand-light">locals.</span></>]}
         right={
-          <span className="inline-flex items-center gap-3 bg-white/5 border border-white/10 rounded-full px-4 py-2" data-testid="reviews-summary-pill">
-            <Stars />
-            <span className="font-display font-extrabold text-white text-lg">{BUSINESS.rating}</span>
-            <span className="text-slate-400 text-sm">· {BUSINESS.reviewCount} Google reviews</span>
+          <span className="inline-flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-3 bg-white/5 border border-white/10 rounded-full px-4 py-2" data-testid="reviews-summary-pill">
+              <Stars />
+              <span className="font-display font-extrabold text-white text-lg">{BUSINESS.rating}</span>
+              <span className="text-slate-400 text-sm">· {BUSINESS.reviewCount} Google reviews</span>
+            </span>
+            <a href={BUSINESS.reviewUrl} target="_blank" rel="noopener noreferrer" className="btn-gold !py-2 !px-4 !text-sm" data-testid="reviews-leave-review-btn">
+              Leave a review
+            </a>
           </span>
         }
       />

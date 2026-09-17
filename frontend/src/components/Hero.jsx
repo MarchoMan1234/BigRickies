@@ -107,17 +107,38 @@ export const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: INTRO + 0.4, duration: 0.8, ease: EASE }}
-            className="inline-flex items-center gap-3 bg-white/5 border border-white/10 rounded-full pl-1.5 pr-4 py-1.5 mb-8"
-            data-testid="hero-rating-pill"
+            className="flex flex-wrap items-center gap-3 mb-8"
           >
-            <span className="flex items-center gap-0.5 bg-white text-ink rounded-full px-2 py-1">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={11} className="fill-gold text-gold" />
-              ))}
-            </span>
-            <span className="font-display font-bold text-white tracking-wide">
-              {BUSINESS.rating} <span className="text-slate-400 font-body font-medium text-xs">on Google · {BUSINESS.reviewCount} reviews</span>
-            </span>
+            <a
+              href={BUSINESS.reviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="hero-review-qr"
+              className="group inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-brand-light/50 rounded-2xl p-2 pr-4 transition-colors"
+              title="Leave Big Rickie's a Google review"
+            >
+              <img src="/google-review-qr.png" alt="QR code — leave a Google review" className="w-[72px] h-[72px] rounded-lg bg-white p-1 group-hover:scale-105 transition-transform duration-300" />
+              <span className="leading-tight">
+                <span className="block font-display font-extrabold uppercase tracking-wide text-white text-base">Google review</span>
+                <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-brand-light mt-1">Scan or tap to review</span>
+              </span>
+            </a>
+            <a
+              href={BUSINESS.reviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full pl-1.5 pr-4 py-1.5 transition-colors"
+              data-testid="hero-rating-pill"
+            >
+              <span className="flex items-center gap-0.5 bg-white text-ink rounded-full px-2 py-1">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={11} className="fill-gold text-gold" />
+                ))}
+              </span>
+              <span className="font-display font-bold text-white tracking-wide">
+                {BUSINESS.rating} <span className="text-slate-400 font-body font-medium text-xs">on Google · {BUSINESS.reviewCount} reviews</span>
+              </span>
+            </a>
           </motion.div>
 
           <p className="eyebrow mb-5">
