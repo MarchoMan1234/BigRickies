@@ -1,15 +1,19 @@
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { motion, AnimatePresence, useMotionValueEvent, useScroll } from "framer-motion";
-import { Phone, Menu, X } from "lucide-react";
+import { Phone, Menu, X, Volume2, VolumeX } from "lucide-react";
 import { BUSINESS, NAV_LINKS } from "@/data/site";
 import { scrollToId } from "@/lib/scroll";
 import { EASE } from "@/components/motion/Reveal";
 import { WaterSplash } from "@/components/motion/WaterSplash";
+import { useSplashSound, useFirstClickSplash } from "@/lib/sound";
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const logoRef = useRef(null);
+  const [splash, setSplash] = useState(0);
+  const [soundOn, toggleSound] = useSplashSound();
+  useFirstClickSplash(useCallback(() => setSplash((n) => n + 1), []));
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 40));
 
@@ -30,7 +34,7 @@ export const Navbar = () => {
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 h-[104px] sm:h-[120px] flex items-center justify-between gap-6">
         <button onClick={() => go("top")} data-testid="nav-logo" className="relative flex items-center gap-3 group">
-          <WaterSplash originRef={logoRef} />
+          <WaterSplash originRef={logoRef} trigger={splash} />
           <motion.img
             ref={logoRef}
             src="/logo.png"
@@ -69,6 +73,15 @@ export const Navbar = () => {
             </span>
             <span className="font-display font-extrabold text-white tracking-wide text-base sm:text-lg">{BUSINESS.phone}</span>
           </a>
+          <button
+            onClick={toggleSound}
+            data-testid="nav-sound-toggle"
+            aria-label={soundOn ? "Mute splash sound" : "Enable splash sound"}
+            title={soundOn ? "Splash sound on" : "Splash sound off"}
+            className={`grid place-items-center w-10 h-10 rounded-full border transition-colors ${soundOn ? "border-brand-light/50 text-brand-light bg-brand/10" : "border-white/15 text-slate-500 hover:text-white"}`}
+          >
+            {soundOn ? <Volume2 size={16} /> : <VolumeX size={16} />}
+          </button>
           <button onClick={() => go("quote")} data-testid="nav-quote-btn" className="hidden md:inline-flex btn-primary !py-2.5 !px-5 !text-base">
             Free Quote
           </button>

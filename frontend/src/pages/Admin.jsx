@@ -7,6 +7,7 @@ import { BUSINESS } from "@/data/site";
 import { EASE } from "@/components/motion/Reveal";
 import { AdminGallery } from "@/components/AdminGallery";
 import { WaterSplash } from "@/components/motion/WaterSplash";
+import { useFirstClickSplash } from "@/lib/sound";
 
 const STATUSES = ["new", "contacted", "scheduled", "completed", "closed"];
 const STATUS_STYLE = {
@@ -22,6 +23,8 @@ const Login = ({ onSuccess }) => {
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
   const logoRef = useRef(null);
+  const [splash, setSplash] = useState(0);
+  useFirstClickSplash(useCallback(() => setSplash((n) => n + 1), []));
   const submit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -46,7 +49,7 @@ const Login = ({ onSuccess }) => {
         data-testid="admin-login-form"
       >
         <div className="relative w-fit mx-auto mb-2">
-          <WaterSplash originRef={logoRef} delay={0.4} />
+          <WaterSplash originRef={logoRef} delay={0.4} trigger={splash} />
           <motion.img
             ref={logoRef}
             src="/logo.png"
@@ -130,6 +133,8 @@ const Dashboard = ({ passcode, onLogout }) => {
   const [q, setQ] = useState("");
   const [tab, setTab] = useState("quotes");
   const headerLogoRef = useRef(null);
+  const [splash, setSplash] = useState(0);
+  useFirstClickSplash(useCallback(() => setSplash((n) => n + 1), []));
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -168,7 +173,7 @@ const Dashboard = ({ passcode, onLogout }) => {
       <header className="sticky top-0 z-40 bg-ink/85 backdrop-blur-xl border-b border-white/10">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-24 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <WaterSplash originRef={headerLogoRef} delay={0.3} />
+            <WaterSplash originRef={headerLogoRef} delay={0.3} trigger={splash} />
             <motion.img
               ref={headerLogoRef}
               src="/logo.png"
