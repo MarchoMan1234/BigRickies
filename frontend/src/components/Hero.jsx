@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
-import { Phone, ArrowDown, Star, ShieldCheck } from "lucide-react";
+import { Phone, ArrowDown, ShieldCheck } from "lucide-react";
 import { BUSINESS, IMAGES } from "@/data/site";
 import { scrollToId } from "@/lib/scroll";
 import { SplitLines, EASE } from "@/components/motion/Reveal";
@@ -93,7 +93,7 @@ export const Hero = () => {
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
-    <section ref={ref} id="top" data-testid="hero-section" className="relative min-h-screen flex items-center overflow-hidden pt-36 pb-20 lg:pt-32">
+    <section ref={ref} id="top" data-testid="hero-section" className="relative min-h-screen flex items-center overflow-hidden pt-40 pb-20 lg:pt-44">
       <motion.div style={{ y: bgY, scale: bgScale }} className="absolute inset-0 -z-10">
         <img src={IMAGES.hero} alt="" className="w-full h-full object-cover opacity-45" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/40" />
@@ -103,43 +103,6 @@ export const Hero = () => {
 
       <div className="relative max-w-7xl mx-auto px-5 sm:px-8 w-full grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         <motion.div style={{ y: textY, opacity: fade }} className="lg:col-span-7">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: INTRO + 0.4, duration: 0.8, ease: EASE }}
-            className="flex flex-wrap items-center gap-3 mb-8"
-          >
-            <a
-              href={BUSINESS.reviewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="hero-review-qr"
-              className="group inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-brand-light/50 rounded-2xl p-2 pr-4 transition-colors"
-              title="Leave Big Rickie's a Google review"
-            >
-              <img src="/google-review-qr.png" alt="QR code — leave a Google review" className="w-[72px] h-[72px] rounded-lg bg-white p-1 group-hover:scale-105 transition-transform duration-300" />
-              <span className="leading-tight">
-                <span className="block font-display font-extrabold uppercase tracking-wide text-white text-base">Google review</span>
-                <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-brand-light mt-1">Scan or tap to review</span>
-              </span>
-            </a>
-            <a
-              href={BUSINESS.reviewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full pl-1.5 pr-4 py-1.5 transition-colors"
-              data-testid="hero-rating-pill"
-            >
-              <span className="flex items-center gap-0.5 bg-white text-ink rounded-full px-2 py-1">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={11} className="fill-gold text-gold" />
-                ))}
-              </span>
-              <span className="font-display font-bold text-white tracking-wide">
-                {BUSINESS.rating} <span className="text-slate-400 font-body font-medium text-xs">on Google · {BUSINESS.reviewCount} reviews</span>
-              </span>
-            </a>
-          </motion.div>
 
           <p className="eyebrow mb-5">
             <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: INTRO + 0.5 }}>
