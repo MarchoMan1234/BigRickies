@@ -1,4 +1,4 @@
-import { Droplets, Sparkles, ArrowDownToLine, LayoutGrid, Waves, Eraser, Home, Wrench, Sun } from "lucide-react";
+import { Droplets, Sparkles, ArrowDownToLine, LayoutGrid, Waves, Eraser, Home, Wrench, Sun, Trash2 } from "lucide-react";
 
 export const BUSINESS = {
   name: "Big Rickie's Pressure Washing & External Cleaning",
@@ -27,6 +27,7 @@ export const SERVICES = [
   { id: "soft-house-wash", title: "Soft House Wash", icon: Home, blurb: "Whole-house exterior wash — weatherboard, brick, render, eaves and gutters — without damaging paint.", features: ["Weatherboard, brick & render", "Eaves & gutter exteriors", "Paint-safe process"] },
   { id: "drain-unblocking", title: "Drain Unblocking", icon: Wrench, blurb: "Stormwater drains and downpipes cleared with high-pressure jetting so water flows freely again.", features: ["Stormwater drains", "Downpipe blockages", "High-pressure jetting"] },
   { id: "solar-panels", title: "Solar Panel Cleaning", icon: Sun, blurb: "Dust, bird droppings and grime cut your output. Pure-water clean restores panel efficiency.", features: ["Pure-water, no chemicals", "Boosts output", "Safe roof access"] },
+  { id: "bin-cleaning", title: "Bin Cleaning", icon: Trash2, blurb: "Wheelie bins hot-washed, sanitised and deodorised on the kerb — no more maggots, no more stink on collection day.", features: ["Hot wash & sanitise", "Deodorised & pest-free", "One-off or regular schedule"] },
 ];
 
 export const STATS = [

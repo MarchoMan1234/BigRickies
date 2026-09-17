@@ -21,7 +21,7 @@ Professional, modern, high-converting website for a local Australian exterior cl
 - Brand logo (Sept 2026): real Big Rickie's shield logo at /public/logo.jpg used in navbar, footer, admin header + login, favicon (mix-blend-screen hides black JPEG bg).
 - Orange + dark editorial marquees
 - Manifesto: numbered chapters 01–03, clipped image, animated stat counters
-- 9 service cards with "Book this service" → scrolls to quote form + pre-selects service
+- 10 service cards (Bin Cleaning added Sept 2026 as wide 10th card) with "Book this service" → scrolls to quote form + pre-selects service
 - Before/after sliders REMOVED at user request (Sept 2026)
 - Reviews grid (placeholder testimonials — replace with real Google reviews)
 - Service area: Google Maps embed (Flora Hill) + searchable suburb chips

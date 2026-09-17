@@ -1,4 +1,4 @@
-const ITEMS = ["Pressure washing", "Soft house wash", "Gutter cleaning", "Solar panels", "Black spot removal", "Window cleaning", "Drain unblocking", "Glass & mirror", "Bendigo & surrounds"];
+const ITEMS = ["Pressure washing", "Soft house wash", "Gutter cleaning", "Solar panels", "Black spot removal", "Window cleaning", "Drain unblocking", "Glass & mirror", "Bin cleaning", "Bendigo & surrounds"];
 
 export const Marquee = ({ dark = false }) => {
   const row = [...ITEMS, ...ITEMS];
