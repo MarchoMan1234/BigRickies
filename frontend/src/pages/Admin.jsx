@@ -43,7 +43,7 @@ const Login = ({ onSuccess }) => {
         className="w-full max-w-sm bg-panel/90 border border-white/10 rounded-2xl p-8 shadow-2xl"
         data-testid="admin-login-form"
       >
-        <img src="/logo.png" alt="Big Rickie's" className="h-36 w-auto mx-auto mb-4" data-testid="admin-login-logo-img" />
+        <img src="/logo.png" alt="Big Rickie's" className="h-52 w-auto mx-auto mb-2 drop-shadow-[0_0_30px_rgba(107,188,253,0.4)]" data-testid="admin-login-logo-img" />
         <div className="grid place-items-center w-10 h-10 rounded-full bg-brand text-white mx-auto mb-5">
           <Lock size={16} strokeWidth={2.5} />
         </div>
@@ -151,9 +151,9 @@ const Dashboard = ({ passcode, onLogout }) => {
   return (
     <div className="min-h-screen" data-testid="admin-dashboard">
       <header className="sticky top-0 z-40 bg-ink/85 backdrop-blur-xl border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-24 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="Big Rickie's" className="h-14 w-auto" data-testid="admin-logo-img" />
+            <img src="/logo.png" alt="Big Rickie's" className="h-[72px] w-auto drop-shadow-[0_0_18px_rgba(107,188,253,0.35)]" data-testid="admin-logo-img" />
             <div className="leading-none">
               <div className="font-display font-extrabold uppercase text-white">Rickie's Office</div>
               <div className="font-mono text-[10px] uppercase tracking-widest text-slate-500 mt-0.5">{BUSINESS.short} · Admin</div>

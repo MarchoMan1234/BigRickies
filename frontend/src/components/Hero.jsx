@@ -92,7 +92,7 @@ export const Hero = () => {
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
-    <section ref={ref} id="top" data-testid="hero-section" className="relative min-h-screen flex items-center overflow-hidden pt-32 pb-20 lg:pt-28">
+    <section ref={ref} id="top" data-testid="hero-section" className="relative min-h-screen flex items-center overflow-hidden pt-36 pb-20 lg:pt-32">
       <motion.div style={{ y: bgY, scale: bgScale }} className="absolute inset-0 -z-10">
         <img src={IMAGES.hero} alt="" className="w-full h-full object-cover opacity-45" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/40" />

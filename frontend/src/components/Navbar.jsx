@@ -26,9 +26,9 @@ export const Navbar = () => {
         scrolled || open ? "bg-ink/85 backdrop-blur-xl border-b border-white/10" : "bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-[88px] sm:h-[96px] flex items-center justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-[104px] sm:h-[120px] flex items-center justify-between gap-6">
         <button onClick={() => go("top")} data-testid="nav-logo" className="flex items-center gap-3 group">
-          <img src="/logo.png" alt="Big Rickie's Pressure Washing & External Cleaning" className="h-[76px] sm:h-[84px] w-auto group-hover:scale-105 transition-transform duration-300" data-testid="nav-logo-img" />
+          <img src="/logo.png" alt="Big Rickie's Pressure Washing & External Cleaning" className="h-[88px] sm:h-[104px] w-auto drop-shadow-[0_0_18px_rgba(107,188,253,0.35)] group-hover:scale-105 transition-transform duration-300" data-testid="nav-logo-img" />
         </button>
 
         <nav className="hidden lg:flex items-center gap-8">

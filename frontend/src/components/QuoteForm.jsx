@@ -50,7 +50,7 @@ export const QuoteForm = ({ preselectedService }) => {
     <section id="quote" data-testid="quote-section" className="relative py-24 sm:py-32 overflow-hidden">
       <div className="absolute right-0 top-0 w-[55%] h-full bg-brand/[0.04] -skew-x-6 translate-x-1/4 pointer-events-none" />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        <div className="lg:col-span-5 lg:sticky lg:top-28">
+        <div className="lg:col-span-5 lg:sticky lg:top-36">
           <Reveal y={16} className="eyebrow mb-4">Free, fixed-price quote</Reveal>
           <h2 className="h-display text-5xl sm:text-6xl lg:text-7xl text-white">
             <SplitLines lines={["Let's get", "your place", <><span className="text-brand-light">sorted.</span></>]} />
