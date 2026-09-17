@@ -171,22 +171,22 @@ const Dashboard = ({ passcode, onLogout }) => {
   return (
     <div className="min-h-screen" data-testid="admin-dashboard">
       <header className="sticky top-0 z-40 bg-ink/85 backdrop-blur-xl border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-24 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-28 sm:h-32 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4 sm:gap-5">
             <WaterSplash originRef={headerLogoRef} delay={0.3} trigger={splash} />
             <motion.img
               ref={headerLogoRef}
               src="/logo.png"
               alt="Big Rickie's"
-              className="h-[72px] w-auto drop-shadow-[0_0_18px_rgba(107,188,253,0.35)]"
+              className="h-[64px] sm:h-[104px] w-auto drop-shadow-[0_0_18px_rgba(107,188,253,0.35)]"
               initial={{ scale: 0.7, opacity: 0 }}
               animate={{ scale: [0.7, 1.12, 0.96, 1], opacity: [0, 1, 1, 1] }}
               transition={{ duration: 1, delay: 0.1, times: [0, 0.5, 0.75, 1], ease: EASE }}
               data-testid="admin-logo-img"
             />
             <div className="leading-none">
-              <div className="font-display font-extrabold uppercase text-white">Rickie's Office</div>
-              <div className="font-mono text-[10px] uppercase tracking-widest text-slate-500 mt-0.5">{BUSINESS.short} · Admin</div>
+              <div className="font-display font-black uppercase text-white text-xl sm:text-4xl tracking-tight whitespace-nowrap">Rickie's Office</div>
+              <div className="font-mono text-[10px] sm:text-sm uppercase tracking-[0.2em] sm:tracking-[0.3em] text-brand-light mt-1 whitespace-nowrap">{BUSINESS.short} · Admin</div>
             </div>
           </div>
           <div className="flex items-center gap-2">
