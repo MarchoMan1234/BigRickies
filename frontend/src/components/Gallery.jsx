@@ -1,11 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { GALLERY } from "@/data/site";
+import { fetchGallery, fetchHiddenBuiltins, galleryImageUrl } from "@/lib/api";
 import { SectionHeader, EASE } from "@/components/motion/Reveal";
 
-const Lightbox = ({ index, onClose, onNav }) => {
-  const item = GALLERY[index];
+const Lightbox = ({ items, index, onClose, onNav }) => {
+  const item = items[index];
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === "Escape") onClose();
@@ -55,7 +56,7 @@ const Lightbox = ({ index, onClose, onNav }) => {
               <div className="font-display font-extrabold uppercase tracking-tight text-2xl text-white">{item.title}</div>
               <div className="text-sm text-slate-400">{item.sub}</div>
             </div>
-            <div className="font-mono text-xs text-slate-500 tracking-widest">{String(index + 1).padStart(2, "0")} / {String(GALLERY.length).padStart(2, "0")}</div>
+            <div className="font-mono text-xs text-slate-500 tracking-widest">{String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}</div>
           </figcaption>
         </motion.figure>
       </AnimatePresence>
@@ -63,9 +64,29 @@ const Lightbox = ({ index, onClose, onNav }) => {
   );
 };
 
+const TILE = { span: "", aspect: "aspect-[4/3] lg:aspect-auto" };
+
+export const useGalleryItems = () => {
+  const [uploaded, setUploaded] = useState([]);
+  const [hidden, setHidden] = useState([]);
+  useEffect(() => {
+    fetchGallery().then(setUploaded).catch(() => {});
+    fetchHiddenBuiltins().then(setHidden).catch(() => {});
+  }, []);
+  return useMemo(() => {
+    const builtins = GALLERY.filter((g) => !hidden.includes(g.id));
+    const extra = uploaded.map((p) => ({ id: p.id, src: galleryImageUrl(p), title: p.title, sub: p.sub, ...TILE }));
+    const items = [...builtins, ...extra];
+    if (items.length) items[0] = { ...items[0], span: "lg:col-span-2 lg:row-span-2", aspect: "aspect-[16/10] lg:aspect-auto" };
+    return items;
+  }, [uploaded, hidden]);
+};
+
 export const Gallery = () => {
+  const items = useGalleryItems();
   const [open, setOpen] = useState(null);
-  const nav = (d) => setOpen((i) => (i + d + GALLERY.length) % GALLERY.length);
+  const nav = (d) => setOpen((i) => (i + d + items.length) % items.length);
+  if (items.length === 0) return null;
 
   return (
     <section id="gallery" data-testid="gallery-section" className="relative py-24 sm:py-32">
@@ -77,7 +98,7 @@ export const Gallery = () => {
           right="No stock photos here — this is Rickie, his rig and actual driveways around town. Tap any shot to see it up close."
         />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:auto-rows-[270px]">
-          {GALLERY.map((g, i) => (
+          {items.map((g, i) => (
             <motion.button
               key={g.id}
               type="button"
@@ -105,7 +126,7 @@ export const Gallery = () => {
           ))}
         </div>
       </div>
-      <AnimatePresence>{open !== null && <Lightbox index={open} onClose={() => setOpen(null)} onNav={nav} />}</AnimatePresence>
+      <AnimatePresence>{open !== null && <Lightbox items={items} index={open} onClose={() => setOpen(null)} onNav={nav} />}</AnimatePresence>
     </section>
   );
 };

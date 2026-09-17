@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Lock, LogOut, Search, RefreshCw, Trash2, Phone, Mail, MapPin, Loader2, Inbox } from "lucide-react";
+import { Lock, LogOut, Search, RefreshCw, Trash2, Phone, Mail, MapPin, Loader2, Inbox, Images } from "lucide-react";
 import { toast } from "sonner";
 import { adminLogin, fetchQuotes, updateQuoteStatus, deleteQuote } from "@/lib/api";
 import { BUSINESS } from "@/data/site";
 import { EASE } from "@/components/motion/Reveal";
+import { AdminGallery } from "@/components/AdminGallery";
 
 const STATUSES = ["new", "contacted", "scheduled", "completed", "closed"];
 const STATUS_STYLE = {
@@ -113,6 +114,7 @@ const Dashboard = ({ passcode, onLogout }) => {
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("all");
   const [q, setQ] = useState("");
+  const [tab, setTab] = useState("quotes");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -153,18 +155,36 @@ const Dashboard = ({ passcode, onLogout }) => {
           <div className="flex items-center gap-3">
             <img src="/logo.jpg" alt="Big Rickie's" className="h-11 w-auto mix-blend-screen" data-testid="admin-logo-img" />
             <div className="leading-none">
-              <div className="font-display font-extrabold uppercase text-white">Quote requests</div>
+              <div className="font-display font-extrabold uppercase text-white">Rickie's Office</div>
               <div className="font-mono text-[10px] uppercase tracking-widest text-slate-500 mt-0.5">{BUSINESS.short} · Admin</div>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <button onClick={load} className="btn-ghost !px-3 !py-2 !text-sm" data-testid="admin-refresh-btn"><RefreshCw size={14} className={loading ? "animate-spin" : ""} /> <span className="hidden sm:inline">Refresh</span></button>
+            {tab === "quotes" && <button onClick={load} className="btn-ghost !px-3 !py-2 !text-sm" data-testid="admin-refresh-btn"><RefreshCw size={14} className={loading ? "animate-spin" : ""} /> <span className="hidden sm:inline">Refresh</span></button>}
             <button onClick={onLogout} className="btn-ghost !px-3 !py-2 !text-sm" data-testid="admin-logout-btn"><LogOut size={14} /> <span className="hidden sm:inline">Lock</span></button>
           </div>
         </div>
       </header>
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8">
+        <div className="flex gap-1 border-b border-white/10 mb-8" data-testid="admin-tabs">
+          {[["quotes", "Quote requests", Inbox, quotes.filter((x) => x.status === "new").length], ["gallery", "Website photos", Images, null]].map(([id, label, Icon, badge]) => (
+            <button
+              key={id}
+              onClick={() => setTab(id)}
+              data-testid={`admin-tab-${id}`}
+              className={`relative inline-flex items-center gap-2 px-4 py-3 font-display font-bold uppercase tracking-wider text-sm transition-colors ${tab === id ? "text-white" : "text-slate-500 hover:text-slate-300"}`}
+            >
+              <Icon size={15} /> {label}
+              {badge > 0 && <span className="grid place-items-center min-w-5 h-5 px-1.5 rounded-full bg-orange text-ink font-mono text-[10px]">{badge}</span>}
+              {tab === id && <motion.span layoutId="admin-tab-underline" className="absolute left-0 right-0 -bottom-px h-0.5 bg-orange" />}
+            </button>
+          ))}
+        </div>
+
+        {tab === "gallery" && <AdminGallery passcode={passcode} />}
+
+        <div className={tab === "quotes" ? "" : "hidden"} data-testid="admin-quotes-tab">
         <div className="flex flex-col lg:flex-row lg:items-center gap-4 mb-8">
           <div className="flex flex-wrap gap-2" data-testid="admin-status-filters">
             {["all", ...STATUSES].map((s) => (
@@ -199,6 +219,7 @@ const Dashboard = ({ passcode, onLogout }) => {
             </AnimatePresence>
           </ul>
         )}
+        </div>
       </div>
     </div>
   );

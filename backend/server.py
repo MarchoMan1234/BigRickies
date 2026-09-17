@@ -1,4 +1,7 @@
-from fastapi import FastAPI, APIRouter, HTTPException, Header, Depends
+from fastapi import FastAPI, APIRouter, HTTPException, Header, Depends, UploadFile, File, Form
+from fastapi.responses import Response
+from starlette.concurrency import run_in_threadpool
+from storage import init_storage, put_object, get_object
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -50,10 +53,37 @@ class AdminLogin(BaseModel):
     passcode: str
 
 
+class GalleryPhoto(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str
+    title: str
+    sub: str
+    content_type: str
+    size: int
+    created_at: datetime
+    url: str = ""
+
+
+class GalleryUpdate(BaseModel):
+    title: Optional[str] = Field(default=None, max_length=80)
+    sub: Optional[str] = Field(default=None, max_length=160)
+
+
+ALLOWED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp"}
+MAX_IMAGE_BYTES = 10 * 1024 * 1024
+
+
 def require_admin(x_admin_passcode: str = Header(default="")):
     if x_admin_passcode != ADMIN_PASSCODE:
         raise HTTPException(status_code=401, detail="Invalid passcode")
     return True
+
+
+def parse_photo(doc: dict) -> GalleryPhoto:
+    if isinstance(doc.get("created_at"), str):
+        doc["created_at"] = datetime.fromisoformat(doc["created_at"])
+    doc["url"] = f"/api/gallery/{doc['id']}/image"
+    return GalleryPhoto(**doc)
 
 
 def parse_quote(doc: dict) -> Quote:
@@ -108,6 +138,94 @@ async def delete_quote(quote_id: str, _: bool = Depends(require_admin)):
         raise HTTPException(status_code=404, detail="Quote not found")
 
 
+@api_router.get("/gallery", response_model=List[GalleryPhoto])
+async def list_gallery():
+    docs = await db.gallery_photos.find({"is_deleted": False}, {"_id": 0}).sort("created_at", 1).to_list(500)
+    return [parse_photo(d) for d in docs]
+
+
+@api_router.get("/gallery/hidden-builtins", response_model=List[str])
+async def hidden_builtins():
+    doc = await db.gallery_settings.find_one({"key": "hidden_builtins"}, {"_id": 0})
+    return doc["ids"] if doc else []
+
+
+@api_router.post("/admin/gallery/builtin/{builtin_id}/hide", response_model=List[str])
+async def hide_builtin(builtin_id: str, _: bool = Depends(require_admin)):
+    await db.gallery_settings.update_one({"key": "hidden_builtins"}, {"$addToSet": {"ids": builtin_id}}, upsert=True)
+    doc = await db.gallery_settings.find_one({"key": "hidden_builtins"}, {"_id": 0})
+    return doc["ids"]
+
+
+@api_router.delete("/admin/gallery/builtin/{builtin_id}/hide", response_model=List[str])
+async def restore_builtin(builtin_id: str, _: bool = Depends(require_admin)):
+    await db.gallery_settings.update_one({"key": "hidden_builtins"}, {"$pull": {"ids": builtin_id}}, upsert=True)
+    doc = await db.gallery_settings.find_one({"key": "hidden_builtins"}, {"_id": 0})
+    return doc.get("ids", []) if doc else []
+
+
+@api_router.get("/gallery/{photo_id}/image")
+async def gallery_image(photo_id: str):
+    doc = await db.gallery_photos.find_one({"id": photo_id, "is_deleted": False}, {"_id": 0})
+    if not doc:
+        raise HTTPException(status_code=404, detail="Photo not found")
+    data, content_type = await run_in_threadpool(get_object, doc["storage_path"])
+    return Response(content=data, media_type=doc.get("content_type") or content_type, headers={"Cache-Control": "public, max-age=86400"})
+
+
+@api_router.post("/admin/gallery", response_model=GalleryPhoto, status_code=201)
+async def upload_gallery_photo(file: UploadFile = File(...), title: str = Form(...), sub: str = Form(""), _: bool = Depends(require_admin)):
+    if file.content_type not in ALLOWED_IMAGE_TYPES:
+        raise HTTPException(status_code=400, detail="Only JPEG, PNG or WebP images are allowed")
+    data = await file.read()
+    if len(data) > MAX_IMAGE_BYTES:
+        raise HTTPException(status_code=413, detail="Image must be under 10MB")
+    if not title.strip():
+        raise HTTPException(status_code=422, detail="Title is required")
+    ext = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}[file.content_type]
+    photo_id = str(uuid.uuid4())
+    path = f"big-rickies/gallery/{photo_id}.{ext}"
+    try:
+        result = await run_in_threadpool(put_object, path, data, file.content_type)
+    except Exception as e:
+        logger.error("Storage upload failed: %s", e)
+        raise HTTPException(status_code=502, detail="Photo storage is unavailable right now. Please try again.")
+    doc = {
+        "id": photo_id,
+        "storage_path": result["path"],
+        "original_filename": file.filename,
+        "title": title.strip()[:80],
+        "sub": sub.strip()[:160],
+        "content_type": file.content_type,
+        "size": result.get("size", len(data)),
+        "is_deleted": False,
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+    await db.gallery_photos.insert_one(doc)
+    doc.pop("_id", None)
+    return parse_photo(doc)
+
+
+@api_router.patch("/admin/gallery/{photo_id}", response_model=GalleryPhoto)
+async def update_gallery_photo(photo_id: str, payload: GalleryUpdate, _: bool = Depends(require_admin)):
+    updates = {k: v.strip() for k, v in payload.model_dump().items() if v is not None}
+    if not updates:
+        raise HTTPException(status_code=422, detail="Nothing to update")
+    result = await db.gallery_photos.find_one_and_update(
+        {"id": photo_id, "is_deleted": False}, {"$set": updates}, projection={"_id": 0}, return_document=True
+    )
+    if not result:
+        raise HTTPException(status_code=404, detail="Photo not found")
+    return parse_photo(result)
+
+
+@api_router.delete("/admin/gallery/{photo_id}", status_code=204)
+async def delete_gallery_photo(photo_id: str, _: bool = Depends(require_admin)):
+    result = await db.gallery_photos.update_one({"id": photo_id, "is_deleted": False}, {"$set": {"is_deleted": True}})
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Photo not found")
+
+
 app.include_router(api_router)
 
 app.add_middleware(
@@ -123,6 +241,15 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
+
+
+@app.on_event("startup")
+async def startup_storage():
+    try:
+        await run_in_threadpool(init_storage)
+        logger.info("Object storage initialised")
+    except Exception as e:
+        logger.error("Object storage init failed: %s", e)
 
 
 @app.on_event("shutdown")
