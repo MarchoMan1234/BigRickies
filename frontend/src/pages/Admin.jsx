@@ -32,8 +32,9 @@ const Login = ({ onSuccess }) => {
       await adminLogin(code);
       sessionStorage.setItem(KEY, code);
       onSuccess(code);
-    } catch {
-      toast.error("Wrong passcode, mate.");
+    } catch (err) {
+      const detail = err?.response?.data?.detail;
+      toast.error(err?.response?.status === 429 && typeof detail === "string" ? detail : "Wrong passcode, mate.");
     } finally {
       setLoading(false);
     }

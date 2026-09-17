@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter, HTTPException, Header, Depends, UploadFile, File, Form
+from fastapi import FastAPI, APIRouter, HTTPException, Header, Depends, UploadFile, File, Form, Request
 from fastapi.responses import Response
 from starlette.concurrency import run_in_threadpool
 from storage import init_storage, put_object, get_object
@@ -6,12 +6,16 @@ from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
+import io
+import re
+import hmac
 import logging
+from PIL import Image
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict, EmailStr
 from typing import List, Optional, Literal
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 
 
 ROOT_DIR = Path(__file__).parent
@@ -73,8 +77,46 @@ ALLOWED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp"}
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 
 
-def require_admin(x_admin_passcode: str = Header(default="")):
-    if x_admin_passcode != ADMIN_PASSCODE:
+MAX_ATTEMPTS = 5
+LOCKOUT_MINUTES = 15
+BUILTIN_ID_RE = re.compile(r"^[a-z0-9-]{1,40}$")
+
+
+def client_ip(request: Request) -> str:
+    fwd = request.headers.get("x-forwarded-for", "")
+    return (fwd.split(",")[0].strip() if fwd else request.client.host if request.client else "unknown") or "unknown"
+
+
+async def check_lockout(ip: str):
+    doc = await db.login_attempts.find_one({"identifier": ip}, {"_id": 0})
+    if doc and doc.get("locked_until"):
+        locked_until = datetime.fromisoformat(doc["locked_until"])
+        if locked_until > datetime.now(timezone.utc):
+            mins = max(1, int((locked_until - datetime.now(timezone.utc)).total_seconds() // 60) + 1)
+            raise HTTPException(status_code=429, detail=f"Too many failed attempts. Try again in {mins} min.")
+
+
+async def record_failure(ip: str):
+    now = datetime.now(timezone.utc)
+    doc = await db.login_attempts.find_one({"identifier": ip}, {"_id": 0})
+    count = (doc.get("count", 0) if doc else 0) + 1
+    update = {"count": count, "updated_at": now.isoformat()}
+    if count >= MAX_ATTEMPTS:
+        update["locked_until"] = (now + timedelta(minutes=LOCKOUT_MINUTES)).isoformat()
+        update["count"] = 0
+        logger.warning("Admin lockout triggered for %s", ip)
+    await db.login_attempts.update_one({"identifier": ip}, {"$set": update}, upsert=True)
+
+
+def passcode_ok(candidate: str) -> bool:
+    return hmac.compare_digest(candidate.encode(), ADMIN_PASSCODE.encode())
+
+
+async def require_admin(request: Request, x_admin_passcode: str = Header(default="")):
+    ip = client_ip(request)
+    await check_lockout(ip)
+    if not passcode_ok(x_admin_passcode):
+        await record_failure(ip)
         raise HTTPException(status_code=401, detail="Invalid passcode")
     return True
 
@@ -108,9 +150,13 @@ async def create_quote(payload: QuoteCreate):
 
 
 @api_router.post("/admin/login")
-async def admin_login(payload: AdminLogin):
-    if payload.passcode != ADMIN_PASSCODE:
+async def admin_login(payload: AdminLogin, request: Request):
+    ip = client_ip(request)
+    await check_lockout(ip)
+    if not passcode_ok(payload.passcode):
+        await record_failure(ip)
         raise HTTPException(status_code=401, detail="Invalid passcode")
+    await db.login_attempts.delete_one({"identifier": ip})
     return {"ok": True}
 
 
@@ -158,6 +204,8 @@ async def builtin_overrides():
 
 @api_router.patch("/admin/gallery/builtin/{builtin_id}")
 async def update_builtin(builtin_id: str, payload: GalleryUpdate, _: bool = Depends(require_admin)):
+    if not BUILTIN_ID_RE.match(builtin_id):
+        raise HTTPException(status_code=422, detail="Invalid photo id")
     updates = {f"overrides.{builtin_id}.{k}": v.strip() for k, v in payload.model_dump().items() if v is not None}
     if not updates:
         raise HTTPException(status_code=422, detail="Nothing to update")
@@ -168,6 +216,8 @@ async def update_builtin(builtin_id: str, payload: GalleryUpdate, _: bool = Depe
 
 @api_router.post("/admin/gallery/builtin/{builtin_id}/hide", response_model=List[str])
 async def hide_builtin(builtin_id: str, _: bool = Depends(require_admin)):
+    if not BUILTIN_ID_RE.match(builtin_id):
+        raise HTTPException(status_code=422, detail="Invalid photo id")
     await db.gallery_settings.update_one({"key": "hidden_builtins"}, {"$addToSet": {"ids": builtin_id}}, upsert=True)
     doc = await db.gallery_settings.find_one({"key": "hidden_builtins"}, {"_id": 0})
     return doc["ids"]
@@ -198,6 +248,14 @@ async def upload_gallery_photo(file: UploadFile = File(...), title: str = Form(.
         raise HTTPException(status_code=413, detail="Image must be under 10MB")
     if not title.strip():
         raise HTTPException(status_code=422, detail="Title is required")
+    try:
+        img = Image.open(io.BytesIO(data))
+        img.verify()
+        detected = {"JPEG": "image/jpeg", "PNG": "image/png", "WEBP": "image/webp"}.get(img.format)
+    except Exception:
+        detected = None
+    if detected != file.content_type:
+        raise HTTPException(status_code=400, detail="File is not a valid image")
     ext = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}[file.content_type]
     photo_id = str(uuid.uuid4())
     path = f"big-rickies/gallery/{photo_id}.{ext}"
@@ -244,13 +302,26 @@ async def delete_gallery_photo(photo_id: str, _: bool = Depends(require_admin)):
 
 app.include_router(api_router)
 
+cors_origins = [o.strip() for o in os.environ.get('CORS_ORIGINS', '*').split(',') if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_credentials="*" not in cors_origins,
+    allow_origins=cors_origins,
+    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "X-Admin-Passcode"],
 )
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    if request.url.path.startswith("/api/admin"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
 
 logging.basicConfig(
     level=logging.INFO,
@@ -261,6 +332,7 @@ logger = logging.getLogger(__name__)
 
 @app.on_event("startup")
 async def startup_storage():
+    await db.login_attempts.create_index("identifier", unique=True)
     try:
         await run_in_threadpool(init_storage)
         logger.info("Object storage initialised")
