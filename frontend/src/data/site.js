@@ -15,7 +15,19 @@ export const IMAGES = {
   hero: "https://customer-assets-lqy194kg.emergentagent.net/job_bendigo-exterior-pro/artifacts/90qcnctv_att.z2-mMXCY8Ry5NoXymZEzY2kxl_o4v3e7AX91lnBj20s.jpeg",
   tradie: "https://customer-assets-lqy194kg.emergentagent.net/job_bendigo-exterior-pro/artifacts/7frfjztg_att.u36a_i76UmzSC6p15CY1-m3fhdUlcUk2O6Dj--ATCHo.jpeg",
   trailer: "https://customer-assets-lqy194kg.emergentagent.net/job_bendigo-exterior-pro/artifacts/z5p3fjz1_att.sywGl_wmLxv-mB7gaaBVaNwf6ea-zjbC5Bq_U7WC0y4%20%281%29.jpeg",
+  trailerClose: "https://customer-assets-lqy194kg.emergentagent.net/job_bendigo-exterior-pro/artifacts/umzvtydr_att.sAQnewxW-3QPfX5jZazxn-ooyNH2zWDHIV7wDw603Go.jpeg",
+  drivewayHalf: "https://customer-assets-lqy194kg.emergentagent.net/job_bendigo-exterior-pro/artifacts/n93zk2ji_att.fc3x8C4X4uyLZ7HUERjV2x-qTeJEI0-qAYAT_6Uh7lw.jpeg",
+  surfaceClean: "https://customer-assets-lqy194kg.emergentagent.net/job_bendigo-exterior-pro/artifacts/cc1pm1dy_att.nLtsEFPWV7TRyM7IGdc_A1P7irVrZ_lc0EdgnrDX1MA.jpeg",
 };
+
+export const GALLERY = [
+  { id: "driveway-half", src: IMAGES.drivewayHalf, title: "Half way there", sub: "Concrete driveway — dirty on the left, done on the right", span: "lg:col-span-2 lg:row-span-2", aspect: "aspect-[16/10] lg:aspect-auto" },
+  { id: "trailer-close", src: IMAGES.trailerClose, title: "The rig", sub: "Fully self-contained — 1000L water, petrol pump, hot & cold", span: "", aspect: "aspect-[4/3] lg:aspect-auto" },
+  { id: "surface-clean", src: IMAGES.surfaceClean, title: "Surface cleaning", sub: "Flat surface cleaner leaves no streaks or zebra stripes", span: "", aspect: "aspect-[4/3] lg:aspect-auto" },
+  { id: "hero-driveway", src: IMAGES.hero, title: "Kerb to garage", sub: "Full driveway restore, Bendigo", span: "", aspect: "aspect-[4/3] lg:aspect-auto" },
+  { id: "trailer", src: IMAGES.trailer, title: "Ready to roll", sub: "Big Rickie's trailer on the road", span: "", aspect: "aspect-[4/3] lg:aspect-auto" },
+  { id: "rickie", src: IMAGES.tradie, title: "Rickie himself", sub: "The bloke who turns up to every job", span: "", aspect: "aspect-[4/3] lg:aspect-auto" },
+];
 
 export const SERVICES = [
   { id: "pressure-washing", title: "Pressure Washing", icon: Droplets, blurb: "Driveways, paths, patios, retaining walls and paving blasted back to bare, clean surface.", features: ["Driveways & paths", "Paving & pool surrounds", "Retaining walls & fences"] },
@@ -69,6 +81,7 @@ export const FAQS = [
 
 export const NAV_LINKS = [
   { label: "Services", href: "services" },
+  { label: "Gallery", href: "gallery" },
   { label: "Reviews", href: "reviews" },
   { label: "Areas", href: "areas" },
   { label: "FAQ", href: "faq" },

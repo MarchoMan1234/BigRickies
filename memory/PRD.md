@@ -19,6 +19,7 @@ Professional, modern, high-converting website for a local Australian exterior cl
 - Kinetic hero (masked line reveal, parallax bg, mouse-tilt 3D clipped photo frame, floating cards), rating pill, tel CTAs
 - Real photos (Sept 2026): hero bg = driveway surface-cleaner shot, hero frame = Rickie in branded shirt, manifesto = blue trailer rig. All stock imagery removed; no gallery grid (all 3 photos consumed by existing slots).
 - Brand logo (Sept 2026): real Big Rickie's shield logo at /public/logo.jpg used in navbar, footer, admin header + login, favicon (mix-blend-screen hides black JPEG bg).
+- Job Gallery section (Sept 2026): 6 real photos (3 original + driveway half-clean, trailer close-up, surface-cleaning shot) in editorial 3-col grid with lightbox (prev/next/Esc). "Gallery" nav link added. Data in GALLERY array in data/site.js.
 - Orange + dark editorial marquees
 - Manifesto: numbered chapters 01–03, clipped image, animated stat counters
 - 10 service cards (Bin Cleaning added Sept 2026 as wide 10th card) with "Book this service" → scrolls to quote form + pre-selects service
@@ -33,5 +34,7 @@ Professional, modern, high-converting website for a local Australian exterior cl
 - P1: Resend email notification on new quote (needs API key + recipient email)
 - P1: Replace placeholder testimonials with real Google reviews; real ABN in footer
 - P2: SEO meta/OG tags per section, sitemap, Google Business embed
+s/^/- P2: Job gallery — DONE
+/
 - P2: Admin: notes per lead, CSV export
 - P2: Quote price estimator (sqm-based rough range)

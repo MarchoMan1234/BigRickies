@@ -5,6 +5,7 @@ import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { Manifesto } from "@/components/Manifesto";
 import { Services } from "@/components/Services";
+import { Gallery } from "@/components/Gallery";
 import { Reviews } from "@/components/Reviews";
 import { ServiceArea } from "@/components/ServiceArea";
 import { FAQ } from "@/components/FAQ";
@@ -30,6 +31,7 @@ export default function Home() {
           <Manifesto />
           <Services onBook={onBook} />
           <Marquee dark />
+          <Gallery />
           <Reviews />
           <ServiceArea />
           <FAQ />
