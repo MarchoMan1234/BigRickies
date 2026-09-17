@@ -72,7 +72,6 @@ export const FAQS = [
 
 export const NAV_LINKS = [
   { label: "Services", href: "services" },
-  { label: "Results", href: "results" },
   { label: "Reviews", href: "reviews" },
   { label: "Areas", href: "areas" },
   { label: "FAQ", href: "faq" },

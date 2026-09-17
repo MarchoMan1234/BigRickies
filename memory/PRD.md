@@ -20,7 +20,7 @@ Professional, modern, high-converting website for a local Australian exterior cl
 - Orange + dark editorial marquees
 - Manifesto: numbered chapters 01–03, clipped image, animated stat counters
 - 9 service cards with "Book this service" → scrolls to quote form + pre-selects service
-- Before/after drag comparison sliders (x3, stock images with simulated "before" filter)
+- Before/after sliders REMOVED at user request (Sept 2026)
 - Reviews grid (placeholder testimonials — replace with real Google reviews)
 - Service area: Google Maps embed (Flora Hill) + searchable suburb chips
 - FAQ accordion (7 Qs), Quote form (validation, success state, sonner toasts), Footer, mobile sticky call bar
