@@ -1,13 +1,15 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, AnimatePresence, useMotionValueEvent, useScroll } from "framer-motion";
 import { Phone, Menu, X } from "lucide-react";
 import { BUSINESS, NAV_LINKS } from "@/data/site";
 import { scrollToId } from "@/lib/scroll";
 import { EASE } from "@/components/motion/Reveal";
+import { WaterSplash } from "@/components/motion/WaterSplash";
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const logoRef = useRef(null);
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 40));
 
@@ -27,8 +29,19 @@ export const Navbar = () => {
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 h-[104px] sm:h-[120px] flex items-center justify-between gap-6">
-        <button onClick={() => go("top")} data-testid="nav-logo" className="flex items-center gap-3 group">
-          <img src="/logo.png" alt="Big Rickie's Pressure Washing & External Cleaning" className="h-[88px] sm:h-[104px] w-auto drop-shadow-[0_0_18px_rgba(107,188,253,0.35)] group-hover:scale-105 transition-transform duration-300" data-testid="nav-logo-img" />
+        <button onClick={() => go("top")} data-testid="nav-logo" className="relative flex items-center gap-3 group">
+          <WaterSplash originRef={logoRef} />
+          <motion.img
+            ref={logoRef}
+            src="/logo.png"
+            alt="Big Rickie's Pressure Washing & External Cleaning"
+            className="relative h-[88px] sm:h-[104px] w-auto drop-shadow-[0_0_18px_rgba(107,188,253,0.35)]"
+            initial={{ scale: 0.7, opacity: 0, rotate: -6 }}
+            animate={{ scale: [0.7, 1.12, 0.96, 1], opacity: [0, 1, 1, 1], rotate: [-6, 3, -1, 0] }}
+            whileHover={{ scale: 1.05 }}
+            transition={{ duration: 1, delay: 0.35, times: [0, 0.5, 0.75, 1], ease: EASE }}
+            data-testid="nav-logo-img"
+          />
         </button>
 
         <nav className="hidden lg:flex items-center gap-8">

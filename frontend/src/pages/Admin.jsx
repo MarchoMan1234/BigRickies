@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useCallback } from "react";
+import { useEffect, useMemo, useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Lock, LogOut, Search, RefreshCw, Trash2, Phone, Mail, MapPin, Loader2, Inbox, Images } from "lucide-react";
 import { toast } from "sonner";
@@ -6,6 +6,7 @@ import { adminLogin, fetchQuotes, updateQuoteStatus, deleteQuote } from "@/lib/a
 import { BUSINESS } from "@/data/site";
 import { EASE } from "@/components/motion/Reveal";
 import { AdminGallery } from "@/components/AdminGallery";
+import { WaterSplash } from "@/components/motion/WaterSplash";
 
 const STATUSES = ["new", "contacted", "scheduled", "completed", "closed"];
 const STATUS_STYLE = {
@@ -20,6 +21,7 @@ const KEY = "rickie_admin_passcode";
 const Login = ({ onSuccess }) => {
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
+  const logoRef = useRef(null);
   const submit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -43,7 +45,19 @@ const Login = ({ onSuccess }) => {
         className="w-full max-w-sm bg-panel/90 border border-white/10 rounded-2xl p-8 shadow-2xl"
         data-testid="admin-login-form"
       >
-        <img src="/logo.png" alt="Big Rickie's" className="h-52 w-auto mx-auto mb-2 drop-shadow-[0_0_30px_rgba(107,188,253,0.4)]" data-testid="admin-login-logo-img" />
+        <div className="relative w-fit mx-auto mb-2">
+          <WaterSplash originRef={logoRef} delay={0.4} />
+          <motion.img
+            ref={logoRef}
+            src="/logo.png"
+            alt="Big Rickie's"
+            className="relative h-52 w-auto drop-shadow-[0_0_30px_rgba(107,188,253,0.4)]"
+            initial={{ scale: 0.7, opacity: 0 }}
+            animate={{ scale: [0.7, 1.1, 0.97, 1], opacity: [0, 1, 1, 1] }}
+            transition={{ duration: 1, delay: 0.2, times: [0, 0.5, 0.75, 1], ease: EASE }}
+            data-testid="admin-login-logo-img"
+          />
+        </div>
         <div className="grid place-items-center w-10 h-10 rounded-full bg-brand text-white mx-auto mb-5">
           <Lock size={16} strokeWidth={2.5} />
         </div>
@@ -115,6 +129,7 @@ const Dashboard = ({ passcode, onLogout }) => {
   const [filter, setFilter] = useState("all");
   const [q, setQ] = useState("");
   const [tab, setTab] = useState("quotes");
+  const headerLogoRef = useRef(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -153,7 +168,17 @@ const Dashboard = ({ passcode, onLogout }) => {
       <header className="sticky top-0 z-40 bg-ink/85 backdrop-blur-xl border-b border-white/10">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-24 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="Big Rickie's" className="h-[72px] w-auto drop-shadow-[0_0_18px_rgba(107,188,253,0.35)]" data-testid="admin-logo-img" />
+            <WaterSplash originRef={headerLogoRef} delay={0.3} />
+            <motion.img
+              ref={headerLogoRef}
+              src="/logo.png"
+              alt="Big Rickie's"
+              className="h-[72px] w-auto drop-shadow-[0_0_18px_rgba(107,188,253,0.35)]"
+              initial={{ scale: 0.7, opacity: 0 }}
+              animate={{ scale: [0.7, 1.12, 0.96, 1], opacity: [0, 1, 1, 1] }}
+              transition={{ duration: 1, delay: 0.1, times: [0, 0.5, 0.75, 1], ease: EASE }}
+              data-testid="admin-logo-img"
+            />
             <div className="leading-none">
               <div className="font-display font-extrabold uppercase text-white">Rickie's Office</div>
               <div className="font-mono text-[10px] uppercase tracking-widest text-slate-500 mt-0.5">{BUSINESS.short} · Admin</div>
