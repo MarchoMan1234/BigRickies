@@ -40,13 +40,13 @@ const HeroVisual = () => {
         <div className="clip-frame relative aspect-[4/5] overflow-hidden bg-panel">
           <motion.img
             src={IMAGES.tradie}
-            alt="Big Rickie pressure washing a driveway in Bendigo"
-            className="absolute inset-0 w-full h-full object-cover scale-110"
+            alt="Big Rickie on the job in his Big Rickie's Pressure Washing shirt"
+            className="absolute inset-0 w-full h-full object-cover object-right scale-105"
             style={{ x: tx, y: ty }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
           <div className="absolute left-5 bottom-5 font-mono text-[10px] uppercase tracking-[0.25em] text-slate-300">
-            Fig. 01 — Driveway restore, Strathdale
+            Fig. 01 — Rickie on the tools, Bendigo
           </div>
         </div>
         <div className="absolute -inset-3 border border-orange/30 clip-frame pointer-events-none" style={{ transform: "translateZ(-40px)" }} />
@@ -94,7 +94,7 @@ export const Hero = () => {
   return (
     <section ref={ref} id="top" data-testid="hero-section" className="relative min-h-screen flex items-center overflow-hidden pt-28 pb-20 lg:pt-24">
       <motion.div style={{ y: bgY, scale: bgScale }} className="absolute inset-0 -z-10">
-        <img src={IMAGES.hero} alt="" className="w-full h-full object-cover opacity-40" />
+        <img src={IMAGES.hero} alt="" className="w-full h-full object-cover opacity-45" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/40" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/60" />
       </motion.div>

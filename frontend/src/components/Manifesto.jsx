@@ -14,8 +14,8 @@ export const Manifesto = () => (
           <Reveal delay={0.3} className="mt-10 relative">
             <div className="clip-frame-alt aspect-[5/4] overflow-hidden">
               <motion.img
-                src={IMAGES.houseWash}
-                alt="Freshly soft-washed home exterior"
+                src={IMAGES.trailer}
+                alt="Big Rickie's pressure washing trailer rig"
                 className="w-full h-full object-cover"
                 initial={{ scale: 1.2 }}
                 whileInView={{ scale: 1 }}
@@ -24,7 +24,7 @@ export const Manifesto = () => (
               />
             </div>
             <div className="absolute -bottom-4 -right-2 sm:-right-6 bg-panel border border-white/10 rounded-md px-4 py-3 font-mono text-[10px] uppercase tracking-[0.25em] text-slate-300">
-              Fig. 02 — Soft wash, Kennington
+              Fig. 02 — The rig, ready to roll
             </div>
           </Reveal>
         </div>

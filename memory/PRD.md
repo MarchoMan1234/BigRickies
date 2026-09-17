@@ -17,6 +17,7 @@ Professional, modern, high-converting website for a local Australian exterior cl
 
 ## Implemented (Sept 2026 — session 2)
 - Kinetic hero (masked line reveal, parallax bg, mouse-tilt 3D clipped photo frame, floating cards), rating pill, tel CTAs
+- Real photos (Sept 2026): hero bg = driveway surface-cleaner shot, hero frame = Rickie in branded shirt, manifesto = blue trailer rig. All stock imagery removed; no gallery grid (all 3 photos consumed by existing slots).
 - Orange + dark editorial marquees
 - Manifesto: numbered chapters 01–03, clipped image, animated stat counters
 - 9 service cards with "Book this service" → scrolls to quote form + pre-selects service
@@ -29,7 +30,7 @@ Professional, modern, high-converting website for a local Australian exterior cl
 
 ## Backlog
 - P1: Resend email notification on new quote (needs API key + recipient email)
-- P1: Replace stock/placeholder imagery and testimonials with Rickie's real photos & Google reviews; real ABN in footer
+- P1: Replace placeholder testimonials with real Google reviews; real ABN in footer
 - P2: SEO meta/OG tags per section, sitemap, Google Business embed
 - P2: Admin: notes per lead, CSV export
 - P2: Quote price estimator (sqm-based rough range)

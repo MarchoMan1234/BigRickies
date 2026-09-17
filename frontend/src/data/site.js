@@ -12,13 +12,9 @@ export const BUSINESS = {
 };
 
 export const IMAGES = {
-  hero: "https://images.unsplash.com/photo-1707897283727-31befe824066?crop=entropy&cs=srgb&fm=jpg&q=85&w=1800",
-  tradie: "https://images.unsplash.com/photo-1707897283710-4beef9a1b066?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
-  driveway: "https://images.unsplash.com/photo-1788457702510-56823cfeff06?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
-  houseWash: "https://images.unsplash.com/photo-1605146768851-eda79da39897?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
-  windows: "https://images.unsplash.com/photo-1720478664465-4dc6c66e4f6a?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
-  solar: "https://images.pexels.com/photos/33379364/pexels-photo-33379364.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  gutters: "https://images.pexels.com/photos/38867780/pexels-photo-38867780.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+  hero: "https://customer-assets-lqy194kg.emergentagent.net/job_bendigo-exterior-pro/artifacts/90qcnctv_att.z2-mMXCY8Ry5NoXymZEzY2kxl_o4v3e7AX91lnBj20s.jpeg",
+  tradie: "https://customer-assets-lqy194kg.emergentagent.net/job_bendigo-exterior-pro/artifacts/7frfjztg_att.u36a_i76UmzSC6p15CY1-m3fhdUlcUk2O6Dj--ATCHo.jpeg",
+  trailer: "https://customer-assets-lqy194kg.emergentagent.net/job_bendigo-exterior-pro/artifacts/z5p3fjz1_att.sywGl_wmLxv-mB7gaaBVaNwf6ea-zjbC5Bq_U7WC0y4%20%281%29.jpeg",
 };
 
 export const SERVICES = [
