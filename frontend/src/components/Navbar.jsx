@@ -28,14 +28,7 @@ export const Navbar = () => {
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-6">
         <button onClick={() => go("top")} data-testid="nav-logo" className="flex items-center gap-3 group">
-          <span className="relative grid place-items-center w-10 h-10 bg-orange rounded-sm font-display font-black text-ink text-xl leading-none">
-            BR
-            <span className="absolute -right-1 -top-1 w-2.5 h-2.5 bg-cyanglow rounded-full" />
-          </span>
-          <span className="hidden sm:block text-left leading-none">
-            <span className="block font-display font-extrabold uppercase tracking-tight text-white text-lg">Big Rickie's</span>
-            <span className="block font-mono text-[10px] uppercase tracking-[0.25em] text-slate-400">Pressure Washing · Bendigo</span>
-          </span>
+          <img src="/logo.jpg" alt="Big Rickie's Pressure Washing & External Cleaning" className="h-16 w-auto mix-blend-screen group-hover:scale-105 transition-transform duration-300" data-testid="nav-logo-img" />
         </button>
 
         <nav className="hidden lg:flex items-center gap-8">

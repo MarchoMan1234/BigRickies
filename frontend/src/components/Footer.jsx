@@ -7,12 +7,8 @@ export const Footer = () => (
     <div className="max-w-7xl mx-auto px-5 sm:px-8">
       <div className="grid md:grid-cols-12 gap-12 md:gap-8">
         <div className="md:col-span-5">
-          <div className="flex items-center gap-3 mb-6">
-            <span className="grid place-items-center w-12 h-12 bg-orange rounded-sm font-display font-black text-ink text-2xl">BR</span>
-            <div className="leading-none">
-              <div className="font-display font-extrabold uppercase tracking-tight text-white text-2xl">Big Rickie's</div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-slate-400 mt-1">Pressure Washing & External Cleaning</div>
-            </div>
+          <div className="mb-6">
+            <img src="/logo.jpg" alt="Big Rickie's Pressure Washing & External Cleaning" className="h-28 w-auto mix-blend-screen" data-testid="footer-logo-img" />
           </div>
           <p className="text-slate-400 text-sm leading-relaxed max-w-sm mb-8">
             Locally owned and operated from Flora Hill. Residential and commercial exterior cleaning across Bendigo and Central Victoria.

@@ -18,6 +18,7 @@ Professional, modern, high-converting website for a local Australian exterior cl
 ## Implemented (Sept 2026 — session 2)
 - Kinetic hero (masked line reveal, parallax bg, mouse-tilt 3D clipped photo frame, floating cards), rating pill, tel CTAs
 - Real photos (Sept 2026): hero bg = driveway surface-cleaner shot, hero frame = Rickie in branded shirt, manifesto = blue trailer rig. All stock imagery removed; no gallery grid (all 3 photos consumed by existing slots).
+- Brand logo (Sept 2026): real Big Rickie's shield logo at /public/logo.jpg used in navbar, footer, admin header + login, favicon (mix-blend-screen hides black JPEG bg).
 - Orange + dark editorial marquees
 - Manifesto: numbered chapters 01–03, clipped image, animated stat counters
 - 9 service cards with "Book this service" → scrolls to quote form + pre-selects service

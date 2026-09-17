@@ -42,8 +42,9 @@ const Login = ({ onSuccess }) => {
         className="w-full max-w-sm bg-panel/90 border border-white/10 rounded-2xl p-8 shadow-2xl"
         data-testid="admin-login-form"
       >
-        <div className="grid place-items-center w-14 h-14 rounded-full bg-orange text-ink mx-auto mb-6">
-          <Lock size={22} strokeWidth={2.5} />
+        <img src="/logo.jpg" alt="Big Rickie's" className="h-24 w-auto mx-auto mb-4 mix-blend-screen" data-testid="admin-login-logo-img" />
+        <div className="grid place-items-center w-10 h-10 rounded-full bg-orange text-ink mx-auto mb-5">
+          <Lock size={16} strokeWidth={2.5} />
         </div>
         <h1 className="h-display text-3xl text-white text-center">Rickie's Office</h1>
         <p className="text-center text-sm text-slate-500 mt-2 mb-8">Enter the passcode to view quote requests.</p>
@@ -150,7 +151,7 @@ const Dashboard = ({ passcode, onLogout }) => {
       <header className="sticky top-0 z-40 bg-ink/85 backdrop-blur-xl border-b border-white/10">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="grid place-items-center w-9 h-9 bg-orange rounded-sm font-display font-black text-ink">BR</span>
+            <img src="/logo.jpg" alt="Big Rickie's" className="h-11 w-auto mix-blend-screen" data-testid="admin-logo-img" />
             <div className="leading-none">
               <div className="font-display font-extrabold uppercase text-white">Quote requests</div>
               <div className="font-mono text-[10px] uppercase tracking-widest text-slate-500 mt-0.5">{BUSINESS.short} · Admin</div>
