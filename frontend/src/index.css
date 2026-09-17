@@ -92,6 +92,9 @@ body::after {
     .btn-primary {
         @apply inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white font-display font-extrabold uppercase tracking-wider text-lg px-7 py-4 rounded-md shadow-[0_0_28px_rgba(27,114,217,0.35)] transition-[transform,background-color,box-shadow] duration-300 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(27,114,217,0.5)] active:scale-[0.98];
     }
+    .btn-gold {
+        @apply inline-flex items-center justify-center gap-2 bg-gradient-to-b from-[#FFD24A] to-[#F59E0B] hover:from-[#FFDC6B] hover:to-[#FBAF1D] text-[#1a1305] font-display font-extrabold uppercase tracking-wider text-lg px-7 py-4 rounded-md shadow-[0_0_28px_rgba(245,158,11,0.4)] transition-[transform,box-shadow] duration-300 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(245,158,11,0.55)] active:scale-[0.98];
+    }
     .btn-ghost {
         @apply inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-white/30 font-display font-bold uppercase tracking-wider text-lg px-7 py-4 rounded-md transition-[background-color,border-color,transform] duration-300 active:scale-[0.98];
     }

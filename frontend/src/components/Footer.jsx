@@ -1,4 +1,4 @@
-import { Phone, MapPin, Clock, ArrowUp } from "lucide-react";
+import { Phone, MapPin, Clock, ArrowUp, FileText } from "lucide-react";
 import { BUSINESS, SERVICES, NAV_LINKS } from "@/data/site";
 import { scrollToId } from "@/lib/scroll";
 
@@ -21,6 +21,7 @@ export const Footer = () => (
             </li>
             <li className="flex items-center gap-3 text-slate-400"><MapPin size={16} className="text-brand-light" /> {BUSINESS.location}</li>
             <li className="flex items-center gap-3 text-slate-400"><Clock size={16} className="text-brand-light" /> {BUSINESS.hours}</li>
+            <li className="flex items-center gap-3 text-slate-400 font-mono text-xs tracking-wider" data-testid="footer-abn"><FileText size={16} className="text-brand-light" /> ABN {BUSINESS.abn}</li>
           </ul>
         </div>
 
@@ -57,7 +58,7 @@ export const Footer = () => (
       </div>
 
       <div className="mt-16 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
-        <span>© {new Date().getFullYear()} {BUSINESS.name} · ABN 00 000 000 000</span>
+        <span>© {new Date().getFullYear()} {BUSINESS.name} · ABN {BUSINESS.abn}</span>
         <span className="flex items-center gap-6">
           <a href="/admin" className="hover:text-slate-300 transition-colors" data-testid="footer-admin-link">Admin</a>
           <button onClick={() => scrollToId("top")} className="inline-flex items-center gap-2 hover:text-white transition-colors" data-testid="footer-back-to-top">
@@ -74,7 +75,7 @@ export const MobileCallBar = () => (
     <a href={`tel:${BUSINESS.phoneRaw}`} className="btn-primary !py-3 !text-base" data-testid="mobile-bar-call-btn">
       <Phone size={16} strokeWidth={2.5} /> Call now
     </a>
-    <button onClick={() => scrollToId("quote")} className="btn-ghost !py-3 !text-base" data-testid="mobile-bar-quote-btn">
+    <button onClick={() => scrollToId("quote")} className="btn-gold !py-3 !text-base" data-testid="mobile-bar-quote-btn">
       Free quote
     </button>
   </div>

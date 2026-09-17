@@ -70,7 +70,8 @@ const Drop = ({ p }) => (
   />
 );
 
-export const WaterSplash = ({ originRef, delay: initialDelay = 0.5, life = 3000, trigger = 0 }) => {
+export const WaterSplash = ({ originRef, delay: initialDelay = 0.5, life: fullLife = 3000, trigger = 0, mini = false }) => {
+  const life = mini ? 1300 : fullLife;
   const [alive, setAlive] = useState(true);
   const [origin, setOrigin] = useState(null);
   const delay = trigger ? 0.02 : initialDelay;
@@ -87,18 +88,23 @@ export const WaterSplash = ({ originRef, delay: initialDelay = 0.5, life = 3000,
   const parts = useMemo(() => {
     if (!origin) return null;
     const reach = Math.hypot(window.innerWidth, window.innerHeight);
+    if (mini) {
+      const crown = makeDrops({ n: 16, ox: origin.x, oy: origin.top + 8, minSpeed: 160, maxSpeed: 400, angleFrom: -140, angleTo: -40, g: 1400, T: 0.85, minSize: 4, maxSize: 10, delay });
+      return { crown, spray: [], mist: Array.from({ length: 4 }, (_, i) => ({ id: i, x: rand(-60, 60), y: rand(-90, -20), s: rand(30, 60), d: delay + rand(0, 0.1) })) };
+    }
     const crown = makeDrops({ n: 44, ox: origin.x, oy: origin.top + 6, minSpeed: 240, maxSpeed: 600, angleFrom: -150, angleTo: -30, g: 1300, T: 1.25, minSize: 6, maxSize: 16, delay });
     const spray = makeDrops({ n: 70, ox: origin.x, oy: origin.y, minSpeed: reach * 0.35, maxSpeed: reach * 0.85, angleFrom: 0, angleTo: 360, g: 600, T: 2, minSize: 7, maxSize: 20, delay: delay + 0.05 });
     const mist = Array.from({ length: 14 }, (_, i) => ({ id: i, x: rand(-160, 160), y: rand(-220, -30), s: rand(50, 130), d: delay + rand(0, 0.2) }));
     return { crown, spray, mist };
-  }, [origin, delay, trigger]);
+  }, [origin, delay, trigger, mini]);
 
   if (!origin || !parts) return null;
 
   return createPortal(
     <AnimatePresence>
       {alive && (
-        <motion.div key={trigger} className="fixed inset-0 z-[95] pointer-events-none overflow-hidden" exit={{ opacity: 0 }} transition={{ duration: 0.5 }} aria-hidden data-testid="logo-water-splash">
+        <motion.div key={trigger} className="fixed inset-0 z-[95] pointer-events-none overflow-hidden" exit={{ opacity: 0 }} transition={{ duration: 0.5 }} aria-hidden data-testid={mini ? "logo-water-spurt" : "logo-water-splash"}>
+          {!mini && (<>
           <motion.span
             className="absolute rounded-full"
             style={{ left: origin.x, top: origin.y, translateX: "-50%", translateY: "-50%", background: "radial-gradient(circle, rgba(155,224,255,0.5) 0%, rgba(27,114,217,0.28) 35%, rgba(27,114,217,0) 70%)" }}
@@ -116,6 +122,7 @@ export const WaterSplash = ({ originRef, delay: initialDelay = 0.5, life = 3000,
               transition={{ duration: 1.5, delay: delay + off, ease: [0.1, 0.8, 0.3, 1] }}
             />
           ))}
+          </>)}
 
           <motion.span
             className="absolute"

@@ -9,6 +9,7 @@ export const BUSINESS = {
   rating: "5.0",
   reviewCount: 6,
   hours: "Mon – Sat, 7am – 6pm",
+  abn: "26 148 964 504",
 };
 
 export const IMAGES = {

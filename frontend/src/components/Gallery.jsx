@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { GALLERY } from "@/data/site";
-import { fetchGallery, fetchHiddenBuiltins, galleryImageUrl } from "@/lib/api";
+import { fetchGallery, fetchHiddenBuiltins, fetchBuiltinOverrides, galleryImageUrl } from "@/lib/api";
 import { SectionHeader, EASE } from "@/components/motion/Reveal";
 
 const Lightbox = ({ items, index, onClose, onNav }) => {
@@ -69,17 +69,19 @@ const TILE = { span: "", aspect: "aspect-[4/3] lg:aspect-auto" };
 export const useGalleryItems = () => {
   const [uploaded, setUploaded] = useState([]);
   const [hidden, setHidden] = useState([]);
+  const [overrides, setOverrides] = useState({});
   useEffect(() => {
     fetchGallery().then(setUploaded).catch(() => {});
     fetchHiddenBuiltins().then(setHidden).catch(() => {});
+    fetchBuiltinOverrides().then(setOverrides).catch(() => {});
   }, []);
   return useMemo(() => {
-    const builtins = GALLERY.filter((g) => !hidden.includes(g.id));
+    const builtins = GALLERY.filter((g) => !hidden.includes(g.id)).map((g) => ({ ...g, ...(overrides[g.id] || {}) }));
     const extra = uploaded.map((p) => ({ id: p.id, src: galleryImageUrl(p), title: p.title, sub: p.sub, ...TILE }));
     const items = [...builtins, ...extra];
     if (items.length) items[0] = { ...items[0], span: "lg:col-span-2 lg:row-span-2", aspect: "aspect-[16/10] lg:aspect-auto" };
     return items;
-  }, [uploaded, hidden]);
+  }, [uploaded, hidden, overrides]);
 };
 
 export const Gallery = () => {

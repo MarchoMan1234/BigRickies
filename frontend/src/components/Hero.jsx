@@ -4,6 +4,7 @@ import { Phone, ArrowDown, Star, ShieldCheck } from "lucide-react";
 import { BUSINESS, IMAGES } from "@/data/site";
 import { scrollToId } from "@/lib/scroll";
 import { SplitLines, EASE } from "@/components/motion/Reveal";
+import { INTRO } from "@/components/motion/IntroSplash";
 
 const HeroVisual = () => {
   const ref = useRef(null);
@@ -31,7 +32,7 @@ const HeroVisual = () => {
       onMouseLeave={reset}
       initial={{ opacity: 0, y: 60, rotate: -2 }}
       animate={{ opacity: 1, y: 0, rotate: 0 }}
-      transition={{ duration: 1.4, delay: 0.5, ease: EASE }}
+      transition={{ duration: 1.4, delay: INTRO + 0.5, ease: EASE }}
       style={{ perspective: 1200 }}
       className="relative w-full max-w-md lg:max-w-none mx-auto"
       data-testid="hero-visual"
@@ -54,7 +55,7 @@ const HeroVisual = () => {
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 1.3, duration: 0.9, ease: EASE }}
+          transition={{ delay: INTRO + 1.3, duration: 0.9, ease: EASE }}
           style={{ transform: "translateZ(60px)" }}
           className="absolute -left-4 sm:-left-10 bottom-16 bg-ink/90 backdrop-blur-xl border border-white/10 rounded-lg p-4 pr-6 shadow-2xl"
           data-testid="hero-float-card"
@@ -69,7 +70,7 @@ const HeroVisual = () => {
         <motion.div
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.5, duration: 0.9, ease: EASE }}
+          transition={{ delay: INTRO + 1.5, duration: 0.9, ease: EASE }}
           style={{ transform: "translateZ(80px)" }}
           className="absolute -right-3 sm:-right-8 top-8 bg-brand text-white rounded-lg px-4 py-3 shadow-[0_20px_50px_rgba(27,114,217,0.35)] rotate-3"
         >
@@ -105,7 +106,7 @@ export const Hero = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.8, ease: EASE }}
+            transition={{ delay: INTRO + 0.4, duration: 0.8, ease: EASE }}
             className="inline-flex items-center gap-3 bg-white/5 border border-white/10 rounded-full pl-1.5 pr-4 py-1.5 mb-8"
             data-testid="hero-rating-pill"
           >
@@ -120,19 +121,19 @@ export const Hero = () => {
           </motion.div>
 
           <p className="eyebrow mb-5">
-            <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
+            <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: INTRO + 0.5 }}>
               Pressure washing &amp; external cleaning — Bendigo, VIC
             </motion.span>
           </p>
 
           <h1 className="h-display text-[3.4rem] sm:text-7xl lg:text-[6.5rem] xl:text-[7.5rem] text-white" data-testid="hero-heading">
-            <SplitLines onMount delay={0.55} lines={["Bendigo's", "dirtiest jobs.", <>Done <span className="text-brand-light">bloody</span></>, "properly."]} />
+            <SplitLines onMount delay={INTRO + 0.55} lines={["Bendigo's", "dirtiest jobs.", <>Done <span className="text-brand-light">bloody</span></>, "properly."]} />
           </h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.1, duration: 0.9, ease: EASE }}
+            transition={{ delay: INTRO + 1.1, duration: 0.9, ease: EASE }}
             className="mt-8 max-w-xl text-slate-300 text-base sm:text-lg leading-relaxed"
           >
             Driveways, houses, roofs, gutters, windows and solar panels — cleaned by a local who actually cares how it turns out. Commercial-grade gear, fixed quotes, and a 5.0 rating to back it up.
@@ -141,7 +142,7 @@ export const Hero = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.25, duration: 0.9, ease: EASE }}
+            transition={{ delay: INTRO + 1.25, duration: 0.9, ease: EASE }}
             className="mt-10 flex flex-col sm:flex-row gap-4"
           >
             <a href={`tel:${BUSINESS.phoneRaw}`} data-testid="hero-call-btn" className="btn-primary">
@@ -155,7 +156,7 @@ export const Hero = () => {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1.6, duration: 1 }}
+            transition={{ delay: INTRO + 1.6, duration: 1 }}
             className="mt-12 flex flex-wrap gap-x-8 gap-y-2 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500"
           >
             <span>Fully insured</span>
@@ -172,7 +173,7 @@ export const Hero = () => {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 2 }}
+        transition={{ delay: INTRO + 2 }}
         className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 text-slate-500"
       >
         <span className="font-mono text-[10px] uppercase tracking-[0.3em]">Scroll</span>

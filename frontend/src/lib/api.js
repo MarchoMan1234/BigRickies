@@ -32,3 +32,5 @@ export const galleryImageUrl = (photo) => `${process.env.REACT_APP_BACKEND_URL}$
 export const fetchHiddenBuiltins = () => axios.get(`${API}/gallery/hidden-builtins`).then((r) => r.data);
 export const hideBuiltin = (passcode, id) => axios.post(`${API}/admin/gallery/builtin/${id}/hide`, {}, adminHeaders(passcode)).then((r) => r.data);
 export const restoreBuiltin = (passcode, id) => axios.delete(`${API}/admin/gallery/builtin/${id}/hide`, adminHeaders(passcode)).then((r) => r.data);
+export const fetchBuiltinOverrides = () => axios.get(`${API}/gallery/builtin-overrides`).then((r) => r.data);
+export const updateBuiltin = (passcode, id, payload) => axios.patch(`${API}/admin/gallery/builtin/${id}`, payload, adminHeaders(passcode)).then((r) => r.data);

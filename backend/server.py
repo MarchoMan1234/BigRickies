@@ -150,6 +150,22 @@ async def hidden_builtins():
     return doc["ids"] if doc else []
 
 
+@api_router.get("/gallery/builtin-overrides")
+async def builtin_overrides():
+    doc = await db.gallery_settings.find_one({"key": "builtin_overrides"}, {"_id": 0})
+    return doc.get("overrides", {}) if doc else {}
+
+
+@api_router.patch("/admin/gallery/builtin/{builtin_id}")
+async def update_builtin(builtin_id: str, payload: GalleryUpdate, _: bool = Depends(require_admin)):
+    updates = {f"overrides.{builtin_id}.{k}": v.strip() for k, v in payload.model_dump().items() if v is not None}
+    if not updates:
+        raise HTTPException(status_code=422, detail="Nothing to update")
+    await db.gallery_settings.update_one({"key": "builtin_overrides"}, {"$set": updates}, upsert=True)
+    doc = await db.gallery_settings.find_one({"key": "builtin_overrides"}, {"_id": 0})
+    return doc["overrides"][builtin_id]
+
+
 @api_router.post("/admin/gallery/builtin/{builtin_id}/hide", response_model=List[str])
 async def hide_builtin(builtin_id: str, _: bool = Depends(require_admin)):
     await db.gallery_settings.update_one({"key": "hidden_builtins"}, {"$addToSet": {"ids": builtin_id}}, upsert=True)
