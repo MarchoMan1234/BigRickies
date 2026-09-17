@@ -23,7 +23,7 @@ export const IMAGES = {
 
 export const GALLERY = [
   { id: "driveway-half", src: IMAGES.drivewayHalf, title: "Half way there", sub: "Concrete driveway — dirty on the left, done on the right", span: "lg:col-span-2 lg:row-span-2", aspect: "aspect-[16/10] lg:aspect-auto" },
-  { id: "trailer-close", src: IMAGES.trailerClose, title: "The rig", sub: "Fully self-contained — 1000L water, petrol pump, hot & cold", span: "", aspect: "aspect-[4/3] lg:aspect-auto" },
+  { id: "trailer-close", src: IMAGES.trailerClose, title: "The rig", sub: "Fully self-contained — 1000L water, petrol pump, cold water", span: "", aspect: "aspect-[4/3] lg:aspect-auto" },
   { id: "surface-clean", src: IMAGES.surfaceClean, title: "Surface cleaning", sub: "Flat surface cleaner leaves no streaks or zebra stripes", span: "", aspect: "aspect-[4/3] lg:aspect-auto" },
   { id: "hero-driveway", src: IMAGES.hero, title: "Kerb to garage", sub: "Full driveway restore, Bendigo", span: "", aspect: "aspect-[4/3] lg:aspect-auto" },
   { id: "trailer", src: IMAGES.trailer, title: "Ready to roll", sub: "Big Rickie's trailer on the road", span: "", aspect: "aspect-[4/3] lg:aspect-auto" },
@@ -47,7 +47,7 @@ export const STATS = [
   { value: 100, suffix: "%", label: "Satisfaction guaranteed", sub: "Not happy? We come back." },
   { value: 5, decimals: 1, label: "Google rating", sub: `${BUSINESS.reviewCount} five-star reviews` },
   { value: 24, suffix: "h", label: "Quote turnaround", sub: "Usually same day" },
-  { value: 4000, prefix: "", suffix: "psi", label: "Commercial-grade gear", sub: "Hot & cold water units" },
+  { value: 4000, prefix: "", suffix: "psi", label: "Commercial-grade gear", sub: "Cold water units" },
 ];
 
 export const CHAPTERS = [
