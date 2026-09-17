@@ -49,20 +49,20 @@ const UploadPanel = ({ passcode, onDone, onClose }) => {
       className="overflow-hidden"
       data-testid="gallery-upload-panel"
     >
-      <div className="bg-panel/80 border border-orange/40 rounded-xl p-5 sm:p-6 mb-6 grid md:grid-cols-[220px_1fr] gap-5">
+      <div className="bg-panel/80 border border-brand/40 rounded-xl p-5 sm:p-6 mb-6 grid md:grid-cols-[220px_1fr] gap-5">
         <button
           type="button"
           onClick={() => inputRef.current.click()}
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => { e.preventDefault(); pick(e.dataTransfer.files[0]); }}
-          className="relative aspect-[4/3] rounded-lg border-2 border-dashed border-white/15 hover:border-orange/60 bg-ink/60 grid place-items-center overflow-hidden transition-colors"
+          className="relative aspect-[4/3] rounded-lg border-2 border-dashed border-white/15 hover:border-brand/60 bg-ink/60 grid place-items-center overflow-hidden transition-colors"
           data-testid="gallery-upload-dropzone"
         >
           {preview ? (
             <img src={preview} alt="Preview" className="absolute inset-0 w-full h-full object-cover" />
           ) : (
             <span className="text-center text-slate-500 text-xs px-4">
-              <Upload className="mx-auto mb-2 text-orange" size={22} />
+              <Upload className="mx-auto mb-2 text-brand-light" size={22} />
               Tap to choose a photo
               <br />or drag one here
             </span>
@@ -81,7 +81,7 @@ const UploadPanel = ({ passcode, onDone, onClose }) => {
           </div>
           {progress !== null && (
             <div className="h-1 rounded-full bg-white/10 overflow-hidden">
-              <div className="h-full bg-orange transition-[width] duration-200" style={{ width: `${progress}%` }} />
+              <div className="h-full bg-brand transition-[width] duration-200" style={{ width: `${progress}%` }} />
             </div>
           )}
         </div>
@@ -111,7 +111,7 @@ const PhotoTile = ({ photo, onRemove, onRestore, hidden }) => (
         <div className="text-[11px] text-slate-400 truncate">{photo.sub}</div>
       </div>
       {hidden ? (
-        <button onClick={() => onRestore(photo)} className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-white/10 hover:bg-orange hover:text-ink text-white text-xs font-bold uppercase tracking-wider transition-colors" data-testid={`admin-photo-restore-${photo.id}`}>
+        <button onClick={() => onRestore(photo)} className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-white/10 hover:bg-brand hover:text-white text-white text-xs font-bold uppercase tracking-wider transition-colors" data-testid={`admin-photo-restore-${photo.id}`}>
           <RotateCcw size={13} /> Restore
         </button>
       ) : (

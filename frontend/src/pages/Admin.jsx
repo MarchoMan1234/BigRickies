@@ -9,7 +9,7 @@ import { AdminGallery } from "@/components/AdminGallery";
 
 const STATUSES = ["new", "contacted", "scheduled", "completed", "closed"];
 const STATUS_STYLE = {
-  new: "bg-orange text-ink",
+  new: "bg-brand text-white",
   contacted: "bg-cyanglow/20 text-cyanglow border border-cyanglow/40",
   scheduled: "bg-gold/20 text-gold border border-gold/40",
   completed: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40",
@@ -43,8 +43,8 @@ const Login = ({ onSuccess }) => {
         className="w-full max-w-sm bg-panel/90 border border-white/10 rounded-2xl p-8 shadow-2xl"
         data-testid="admin-login-form"
       >
-        <img src="/logo.jpg" alt="Big Rickie's" className="h-24 w-auto mx-auto mb-4 mix-blend-screen" data-testid="admin-login-logo-img" />
-        <div className="grid place-items-center w-10 h-10 rounded-full bg-orange text-ink mx-auto mb-5">
+        <img src="/logo.png" alt="Big Rickie's" className="h-36 w-auto mx-auto mb-4" data-testid="admin-login-logo-img" />
+        <div className="grid place-items-center w-10 h-10 rounded-full bg-brand text-white mx-auto mb-5">
           <Lock size={16} strokeWidth={2.5} />
         </div>
         <h1 className="h-display text-3xl text-white text-center">Rickie's Office</h1>
@@ -90,12 +90,12 @@ const QuoteRow = ({ q, onStatus, onDelete }) => (
       <div className="text-xs text-slate-500">{q.property_type}</div>
     </div>
     <div className="lg:col-span-3 space-y-1.5 text-sm">
-      <a href={`tel:${q.phone}`} className="flex items-center gap-2 text-white hover:text-orange transition-colors" data-testid={`quote-phone-${q.id}`}><Phone size={13} className="text-orange" />{q.phone}</a>
-      {q.email && <a href={`mailto:${q.email}`} className="flex items-center gap-2 text-slate-300 hover:text-orange transition-colors break-all"><Mail size={13} className="text-orange" />{q.email}</a>}
-      <div className="flex items-center gap-2 text-slate-300"><MapPin size={13} className="text-orange" />{q.suburb}</div>
+      <a href={`tel:${q.phone}`} className="flex items-center gap-2 text-white hover:text-brand-light transition-colors" data-testid={`quote-phone-${q.id}`}><Phone size={13} className="text-brand-light" />{q.phone}</a>
+      {q.email && <a href={`mailto:${q.email}`} className="flex items-center gap-2 text-slate-300 hover:text-brand-light transition-colors break-all"><Mail size={13} className="text-brand-light" />{q.email}</a>}
+      <div className="flex items-center gap-2 text-slate-300"><MapPin size={13} className="text-brand-light" />{q.suburb}</div>
     </div>
     <div className="lg:col-span-4">
-      <div className="font-display font-bold uppercase tracking-wider text-sm text-orange mb-1">{q.service}</div>
+      <div className="font-display font-bold uppercase tracking-wider text-sm text-brand-light mb-1">{q.service}</div>
       <p className="text-sm text-slate-400 leading-relaxed whitespace-pre-wrap">{q.message || <span className="italic text-slate-600">No message</span>}</p>
     </div>
     <div className="lg:col-span-2 flex lg:flex-col gap-2 lg:items-stretch">
@@ -151,9 +151,9 @@ const Dashboard = ({ passcode, onLogout }) => {
   return (
     <div className="min-h-screen" data-testid="admin-dashboard">
       <header className="sticky top-0 z-40 bg-ink/85 backdrop-blur-xl border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <img src="/logo.jpg" alt="Big Rickie's" className="h-11 w-auto mix-blend-screen" data-testid="admin-logo-img" />
+            <img src="/logo.png" alt="Big Rickie's" className="h-14 w-auto" data-testid="admin-logo-img" />
             <div className="leading-none">
               <div className="font-display font-extrabold uppercase text-white">Rickie's Office</div>
               <div className="font-mono text-[10px] uppercase tracking-widest text-slate-500 mt-0.5">{BUSINESS.short} · Admin</div>
@@ -176,8 +176,8 @@ const Dashboard = ({ passcode, onLogout }) => {
               className={`relative inline-flex items-center gap-2 px-4 py-3 font-display font-bold uppercase tracking-wider text-sm transition-colors ${tab === id ? "text-white" : "text-slate-500 hover:text-slate-300"}`}
             >
               <Icon size={15} /> {label}
-              {badge > 0 && <span className="grid place-items-center min-w-5 h-5 px-1.5 rounded-full bg-orange text-ink font-mono text-[10px]">{badge}</span>}
-              {tab === id && <motion.span layoutId="admin-tab-underline" className="absolute left-0 right-0 -bottom-px h-0.5 bg-orange" />}
+              {badge > 0 && <span className="grid place-items-center min-w-5 h-5 px-1.5 rounded-full bg-brand text-white font-mono text-[10px]">{badge}</span>}
+              {tab === id && <motion.span layoutId="admin-tab-underline" className="absolute left-0 right-0 -bottom-px h-0.5 bg-brand" />}
             </button>
           ))}
         </div>
@@ -192,7 +192,7 @@ const Dashboard = ({ passcode, onLogout }) => {
                 key={s}
                 onClick={() => setFilter(s)}
                 data-testid={`admin-filter-${s}`}
-                className={`px-3.5 py-2 rounded-full font-mono text-[11px] uppercase tracking-widest border transition-colors ${filter === s ? "bg-orange border-orange text-ink" : "border-white/10 text-slate-400 hover:text-white hover:border-white/30"}`}
+                className={`px-3.5 py-2 rounded-full font-mono text-[11px] uppercase tracking-widest border transition-colors ${filter === s ? "bg-brand border-brand text-white" : "border-white/10 text-slate-400 hover:text-white hover:border-white/30"}`}
               >
                 {s} <span className="opacity-60">{counts[s]}</span>
               </button>

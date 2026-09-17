@@ -8,19 +8,19 @@ export const Footer = () => (
       <div className="grid md:grid-cols-12 gap-12 md:gap-8">
         <div className="md:col-span-5">
           <div className="mb-6">
-            <img src="/logo.jpg" alt="Big Rickie's Pressure Washing & External Cleaning" className="h-28 w-auto mix-blend-screen" data-testid="footer-logo-img" />
+            <img src="/logo.png" alt="Big Rickie's Pressure Washing & External Cleaning" className="h-40 sm:h-48 w-auto" data-testid="footer-logo-img" />
           </div>
           <p className="text-slate-400 text-sm leading-relaxed max-w-sm mb-8">
             Locally owned and operated from Flora Hill. Residential and commercial exterior cleaning across Bendigo and Central Victoria.
           </p>
           <ul className="space-y-3 text-sm">
             <li>
-              <a href={`tel:${BUSINESS.phoneRaw}`} className="flex items-center gap-3 text-white hover:text-orange transition-colors font-display font-bold text-xl tracking-wide" data-testid="footer-phone-link">
-                <Phone size={16} className="text-orange" /> {BUSINESS.phone}
+              <a href={`tel:${BUSINESS.phoneRaw}`} className="flex items-center gap-3 text-white hover:text-brand-light transition-colors font-display font-bold text-xl tracking-wide" data-testid="footer-phone-link">
+                <Phone size={16} className="text-brand-light" /> {BUSINESS.phone}
               </a>
             </li>
-            <li className="flex items-center gap-3 text-slate-400"><MapPin size={16} className="text-orange" /> {BUSINESS.location}</li>
-            <li className="flex items-center gap-3 text-slate-400"><Clock size={16} className="text-orange" /> {BUSINESS.hours}</li>
+            <li className="flex items-center gap-3 text-slate-400"><MapPin size={16} className="text-brand-light" /> {BUSINESS.location}</li>
+            <li className="flex items-center gap-3 text-slate-400"><Clock size={16} className="text-brand-light" /> {BUSINESS.hours}</li>
           </ul>
         </div>
 
@@ -48,7 +48,7 @@ export const Footer = () => (
               </li>
             ))}
             <li>
-              <button onClick={() => scrollToId("quote")} className="text-sm text-orange hover:text-white transition-colors font-semibold" data-testid="footer-link-quote">
+              <button onClick={() => scrollToId("quote")} className="text-sm text-brand-light hover:text-white transition-colors font-semibold" data-testid="footer-link-quote">
                 Get a free quote
               </button>
             </li>

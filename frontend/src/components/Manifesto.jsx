@@ -9,7 +9,7 @@ export const Manifesto = () => (
         <div className="lg:col-span-5">
           <Reveal y={16} className="eyebrow mb-4">The Big Rickie's way</Reveal>
           <h2 className="h-display text-4xl sm:text-5xl lg:text-6xl text-white">
-            <SplitLines lines={["Not a franchise.", "Not a gimmick.", <>Just a <span className="text-orange">bloke</span></>, "who does it right."]} />
+            <SplitLines lines={["Not a franchise.", "Not a gimmick.", <>Just a <span className="text-brand-light">bloke</span></>, "who does it right."]} />
           </h2>
           <Reveal delay={0.3} className="mt-10 relative">
             <div className="clip-frame-alt aspect-[5/4] overflow-hidden">
@@ -33,7 +33,7 @@ export const Manifesto = () => (
           <ol className="space-y-0">
             {CHAPTERS.map((c, i) => (
               <Reveal key={c.n} delay={i * 0.1} className="group hairline py-8 sm:py-10 grid grid-cols-[auto_1fr] gap-6 sm:gap-10" data-testid={`chapter-${c.n}`}>
-                <span className="font-display font-black text-5xl sm:text-6xl text-orange/80 leading-none tabular-nums group-hover:text-orange transition-colors duration-300">{c.n}</span>
+                <span className="font-display font-black text-5xl sm:text-6xl text-brand-light/80 leading-none tabular-nums group-hover:text-brand-light transition-colors duration-300">{c.n}</span>
                 <div>
                   <h3 className="font-display font-extrabold uppercase tracking-tight text-2xl sm:text-3xl text-white mb-3">{c.title}</h3>
                   <p className="text-slate-400 leading-relaxed text-sm sm:text-base max-w-lg">{c.body}</p>
@@ -58,7 +58,7 @@ export const Manifesto = () => (
             <div className="font-display font-black text-5xl sm:text-6xl text-white leading-none tracking-tight">
               <Counter value={s.value} suffix={s.suffix} prefix={s.prefix} decimals={s.decimals || 0} />
             </div>
-            <div className="mt-3 font-display font-bold uppercase tracking-wider text-sm text-orange">{s.label}</div>
+            <div className="mt-3 font-display font-bold uppercase tracking-wider text-sm text-brand-light">{s.label}</div>
             <div className="text-xs text-slate-500 mt-1">{s.sub}</div>
           </motion.div>
         ))}

@@ -10,7 +10,7 @@
         --card-foreground: 210 40% 98%;
         --popover: 222 39% 12%;
         --popover-foreground: 210 40% 98%;
-        --primary: 20 100% 50%;
+        --primary: 213 78% 51%;
         --primary-foreground: 0 0% 100%;
         --secondary: 222 39% 18%;
         --secondary-foreground: 210 40% 98%;
@@ -22,7 +22,7 @@
         --destructive-foreground: 0 0% 98%;
         --border: 0 0% 100% / 0.08;
         --input: 0 0% 100% / 0.12;
-        --ring: 20 100% 50%;
+        --ring: 213 78% 51%;
         --radius: 0.5rem;
     }
     * {
@@ -39,7 +39,7 @@
         overflow-x: hidden;
     }
     ::selection {
-        background: #ff5500;
+        background: #1B72D9;
         color: #0a0f1d;
     }
     ::-webkit-scrollbar {
@@ -53,7 +53,7 @@
         border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-        background: #ff5500;
+        background: #1B72D9;
     }
 }
 
@@ -84,19 +84,19 @@ body::after {
 
 @layer components {
     .eyebrow {
-        @apply font-mono text-[11px] sm:text-xs uppercase tracking-[0.28em] text-orange;
+        @apply font-mono text-[11px] sm:text-xs uppercase tracking-[0.28em] text-brand-light;
     }
     .h-display {
         @apply font-display font-black uppercase tracking-tight leading-[0.92];
     }
     .btn-primary {
-        @apply inline-flex items-center justify-center gap-2 bg-orange hover:bg-orange-dark text-white font-display font-extrabold uppercase tracking-wider text-lg px-7 py-4 rounded-md shadow-[0_0_28px_rgba(255,85,0,0.35)] transition-[transform,background-color,box-shadow] duration-300 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(255,85,0,0.5)] active:scale-[0.98];
+        @apply inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white font-display font-extrabold uppercase tracking-wider text-lg px-7 py-4 rounded-md shadow-[0_0_28px_rgba(27,114,217,0.35)] transition-[transform,background-color,box-shadow] duration-300 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(27,114,217,0.5)] active:scale-[0.98];
     }
     .btn-ghost {
         @apply inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-white/30 font-display font-bold uppercase tracking-wider text-lg px-7 py-4 rounded-md transition-[background-color,border-color,transform] duration-300 active:scale-[0.98];
     }
     .field {
-        @apply w-full bg-ink/70 border border-white/10 focus:border-orange/70 focus:ring-2 focus:ring-orange/20 outline-none text-slate-100 placeholder:text-slate-500 rounded-md px-4 py-3.5 text-sm transition-[border-color,box-shadow] duration-200;
+        @apply w-full bg-ink/70 border border-white/10 focus:border-brand/70 focus:ring-2 focus:ring-brand/20 outline-none text-slate-100 placeholder:text-slate-500 rounded-md px-4 py-3.5 text-sm transition-[border-color,box-shadow] duration-200;
     }
     .clip-frame {
         clip-path: polygon(0 0, 100% 0, 100% 88%, 92% 100%, 0 100%);

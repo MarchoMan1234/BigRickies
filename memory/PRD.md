@@ -1,7 +1,7 @@
 # Big Rickie's Pressure Washing & External Cleaning — PRD
 
 ## Original problem statement
-Professional, modern, high-converting website for a local Australian exterior cleaning business in Bendigo, VIC. Goal: generate phone calls and free quote enquiries. Awwwards-level "bold tradie premium" design (dark navy #0A0F1D + high-vis orange #FF5500), framer-motion scroll reveals/micro-interactions, Lenis smooth scrolling, kinetic masked-line hero with parallax/3D moment, editorial marquee, numbered manifesto chapters, clipped photo frames.
+Professional, modern, high-converting website for a local Australian exterior cleaning business in Bendigo, VIC. Goal: generate phone calls and free quote enquiries. Awwwards-level "bold tradie premium" design (dark navy #0A0F1D; accent ORIGINALLY orange, CHANGED Sept 2026 to logo blue #1B72D9 + cyan #6BBCFD — Tailwind token `brand`/`brand-light`), framer-motion scroll reveals/micro-interactions, Lenis smooth scrolling, kinetic masked-line hero with parallax/3D moment, editorial marquee, numbered manifesto chapters, clipped photo frames.
 
 ## User choices
 - Visual style: Bold tradie premium (dark navy/charcoal + orange/yellow)
@@ -19,6 +19,8 @@ Professional, modern, high-converting website for a local Australian exterior cl
 - Kinetic hero (masked line reveal, parallax bg, mouse-tilt 3D clipped photo frame, floating cards), rating pill, tel CTAs
 - Real photos (Sept 2026): hero bg = driveway surface-cleaner shot, hero frame = Rickie in branded shirt, manifesto = blue trailer rig. All stock imagery removed; no gallery grid (all 3 photos consumed by existing slots).
 - Brand logo (Sept 2026): real Big Rickie's shield logo at /public/logo.jpg used in navbar, footer, admin header + login, favicon (mix-blend-screen hides black JPEG bg).
+- Admin Photo Upload (Sept 2026): /admin 'Website photos' tab — shows all live photos (6 built-in 'Original' + uploaded), remove any (built-ins hidden via gallery_settings.hidden_builtins, restorable; uploads soft-deleted), Add photo with client-side compression → Emergent Object Storage (backend/storage.py, EMERGENT_LLM_KEY in .env). Endpoints: GET /api/gallery, GET /api/gallery/hidden-builtins, GET /api/gallery/{id}/image, POST/PATCH/DELETE /api/admin/gallery[/{id}], POST/DELETE /api/admin/gallery/builtin/{id}/hide. Tested iteration_2 — all pass.
+- Theme recolour (Sept 2026): orange → dark blue #1B72D9 (buttons) + cyan #6BBCFD (eyebrows, highlights, icons). Logo enlarged (nav 84px, footer 192px) and converted to transparent PNG /public/logo.png.
 - Job Gallery section (Sept 2026): 6 real photos (3 original + driveway half-clean, trailer close-up, surface-cleaning shot) in editorial 3-col grid with lightbox (prev/next/Esc). "Gallery" nav link added. Data in GALLERY array in data/site.js.
 - Orange + dark editorial marquees
 - Manifesto: numbered chapters 01–03, clipped image, animated stat counters
@@ -36,5 +38,5 @@ Professional, modern, high-converting website for a local Australian exterior cl
 - P2: SEO meta/OG tags per section, sitemap, Google Business embed
 s/^/- P2: Job gallery — DONE
 /
-- P2: Admin: notes per lead, CSV export
+- P2: Admin: notes per lead, CSV export; gallery photo reorder/edit captions in admin
 - P2: Quote price estimator (sqm-based rough range)

@@ -49,7 +49,7 @@ const HeroVisual = () => {
             Fig. 01 — Rickie on the tools, Bendigo
           </div>
         </div>
-        <div className="absolute -inset-3 border border-orange/30 clip-frame pointer-events-none" style={{ transform: "translateZ(-40px)" }} />
+        <div className="absolute -inset-3 border border-brand/30 clip-frame pointer-events-none" style={{ transform: "translateZ(-40px)" }} />
 
         <motion.div
           initial={{ opacity: 0, x: 40 }}
@@ -61,7 +61,7 @@ const HeroVisual = () => {
         >
           <div className="eyebrow !text-cyanglow mb-1">Response time</div>
           <div className="font-display font-black text-4xl text-white leading-none">
-            &lt;24<span className="text-orange">h</span>
+            &lt;24<span className="text-brand-light">h</span>
           </div>
           <div className="text-xs text-slate-400 mt-1">Quotes usually same day</div>
         </motion.div>
@@ -71,7 +71,7 @@ const HeroVisual = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.5, duration: 0.9, ease: EASE }}
           style={{ transform: "translateZ(80px)" }}
-          className="absolute -right-3 sm:-right-8 top-8 bg-orange text-ink rounded-lg px-4 py-3 shadow-[0_20px_50px_rgba(255,85,0,0.35)] rotate-3"
+          className="absolute -right-3 sm:-right-8 top-8 bg-brand text-white rounded-lg px-4 py-3 shadow-[0_20px_50px_rgba(27,114,217,0.35)] rotate-3"
         >
           <div className="flex items-center gap-1.5 font-display font-black text-2xl leading-none">
             <ShieldCheck size={22} strokeWidth={2.5} /> INSURED
@@ -92,7 +92,7 @@ export const Hero = () => {
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
-    <section ref={ref} id="top" data-testid="hero-section" className="relative min-h-screen flex items-center overflow-hidden pt-28 pb-20 lg:pt-24">
+    <section ref={ref} id="top" data-testid="hero-section" className="relative min-h-screen flex items-center overflow-hidden pt-32 pb-20 lg:pt-28">
       <motion.div style={{ y: bgY, scale: bgScale }} className="absolute inset-0 -z-10">
         <img src={IMAGES.hero} alt="" className="w-full h-full object-cover opacity-45" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/40" />
@@ -126,7 +126,7 @@ export const Hero = () => {
           </p>
 
           <h1 className="h-display text-[3.4rem] sm:text-7xl lg:text-[6.5rem] xl:text-[7.5rem] text-white" data-testid="hero-heading">
-            <SplitLines onMount delay={0.55} lines={["Bendigo's", "dirtiest jobs.", <>Done <span className="text-orange">bloody</span></>, "properly."]} />
+            <SplitLines onMount delay={0.55} lines={["Bendigo's", "dirtiest jobs.", <>Done <span className="text-brand-light">bloody</span></>, "properly."]} />
           </h1>
 
           <motion.p
@@ -176,7 +176,7 @@ export const Hero = () => {
         className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 text-slate-500"
       >
         <span className="font-mono text-[10px] uppercase tracking-[0.3em]">Scroll</span>
-        <motion.span animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 1.8 }} className="w-px h-8 bg-gradient-to-b from-orange to-transparent" />
+        <motion.span animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 1.8 }} className="w-px h-8 bg-gradient-to-b from-brand to-transparent" />
       </motion.div>
     </section>
   );

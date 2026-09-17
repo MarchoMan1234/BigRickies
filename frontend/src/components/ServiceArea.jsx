@@ -16,7 +16,7 @@ export const ServiceArea = () => {
         <SectionHeader
           id="areas"
           eyebrow="Service area"
-          lines={["Based in Flora Hill.", <>Covering all of <span className="text-orange">Bendigo.</span></>]}
+          lines={["Based in Flora Hill.", <>Covering all of <span className="text-brand-light">Bendigo.</span></>]}
           right="If you can see the Sacred Heart Cathedral spire from your roof, you're in range. A bit further out? Call — we travel."
         />
         <div className="grid lg:grid-cols-12 gap-8">
@@ -31,9 +31,9 @@ export const ServiceArea = () => {
             />
             <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
             <div className="absolute left-5 bottom-5 flex items-center gap-3 bg-ink/90 backdrop-blur border border-white/10 rounded-lg px-4 py-3">
-              <span className="relative grid place-items-center w-9 h-9 rounded-full bg-orange text-ink">
+              <span className="relative grid place-items-center w-9 h-9 rounded-full bg-brand text-white">
                 <MapPin size={16} strokeWidth={2.5} />
-                <span className="absolute inset-0 rounded-full bg-orange animate-pulse-ring" />
+                <span className="absolute inset-0 rounded-full bg-brand animate-pulse-ring" />
               </span>
               <div>
                 <div className="font-display font-extrabold uppercase text-white leading-none">Home base</div>
@@ -63,7 +63,7 @@ export const ServiceArea = () => {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.8 }}
                     transition={{ duration: 0.25, ease: EASE }}
-                    className="px-3 py-1.5 rounded-full border border-white/10 bg-ink/60 text-sm text-slate-300 hover:border-orange/60 hover:text-white transition-colors cursor-default"
+                    className="px-3 py-1.5 rounded-full border border-white/10 bg-ink/60 text-sm text-slate-300 hover:border-brand/60 hover:text-white transition-colors cursor-default"
                     data-testid={`suburb-chip-${s.toLowerCase().replace(/\s+/g, "-")}`}
                   >
                     {s}

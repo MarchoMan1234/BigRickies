@@ -31,13 +31,13 @@ const Lightbox = ({ items, index, onClose, onNav }) => {
       className="fixed inset-0 z-[100] bg-ink/95 backdrop-blur-xl flex items-center justify-center p-4 sm:p-10"
       data-testid="gallery-lightbox"
     >
-      <button onClick={onClose} className="absolute top-4 right-4 sm:top-6 sm:right-6 grid place-items-center w-11 h-11 rounded-full bg-white/10 hover:bg-orange hover:text-ink text-white transition-colors" aria-label="Close" data-testid="gallery-lightbox-close">
+      <button onClick={onClose} className="absolute top-4 right-4 sm:top-6 sm:right-6 grid place-items-center w-11 h-11 rounded-full bg-white/10 hover:bg-brand hover:text-white text-white transition-colors" aria-label="Close" data-testid="gallery-lightbox-close">
         <X size={20} />
       </button>
-      <button onClick={(e) => { e.stopPropagation(); onNav(-1); }} className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full bg-white/10 hover:bg-orange hover:text-ink text-white transition-colors" aria-label="Previous" data-testid="gallery-lightbox-prev">
+      <button onClick={(e) => { e.stopPropagation(); onNav(-1); }} className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full bg-white/10 hover:bg-brand hover:text-white text-white transition-colors" aria-label="Previous" data-testid="gallery-lightbox-prev">
         <ChevronLeft size={22} />
       </button>
-      <button onClick={(e) => { e.stopPropagation(); onNav(1); }} className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full bg-white/10 hover:bg-orange hover:text-ink text-white transition-colors" aria-label="Next" data-testid="gallery-lightbox-next">
+      <button onClick={(e) => { e.stopPropagation(); onNav(1); }} className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full bg-white/10 hover:bg-brand hover:text-white text-white transition-colors" aria-label="Next" data-testid="gallery-lightbox-next">
         <ChevronRight size={22} />
       </button>
       <AnimatePresence mode="wait">
@@ -94,7 +94,7 @@ export const Gallery = () => {
         <SectionHeader
           id="gallery"
           eyebrow="On the tools"
-          lines={["Real jobs.", <>Real <span className="text-orange">Bendigo.</span></>]}
+          lines={["Real jobs.", <>Real <span className="text-brand-light">Bendigo.</span></>]}
           right="No stock photos here — this is Rickie, his rig and actual driveways around town. Tap any shot to see it up close."
         />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:auto-rows-[270px]">
@@ -107,7 +107,7 @@ export const Gallery = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-8% 0px" }}
               transition={{ duration: 0.8, delay: (i % 3) * 0.08, ease: EASE }}
-              className={`group relative overflow-hidden rounded-xl border border-white/10 hover:border-orange/60 bg-panel text-left ${g.span} ${g.aspect}`}
+              className={`group relative overflow-hidden rounded-xl border border-white/10 hover:border-brand/60 bg-panel text-left ${g.span} ${g.aspect}`}
               data-testid={`gallery-item-${g.id}`}
             >
               <img src={g.src} alt={g.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy" />
@@ -117,7 +117,7 @@ export const Gallery = () => {
                   <div className="font-display font-extrabold uppercase tracking-tight text-lg sm:text-xl text-white leading-none">{g.title}</div>
                   <div className="text-xs text-slate-300/80 mt-1 line-clamp-1">{g.sub}</div>
                 </div>
-                <span className="shrink-0 grid place-items-center w-9 h-9 rounded-full bg-white/10 backdrop-blur text-white group-hover:bg-orange group-hover:text-ink transition-colors duration-300">
+                <span className="shrink-0 grid place-items-center w-9 h-9 rounded-full bg-white/10 backdrop-blur text-white group-hover:bg-brand group-hover:text-white transition-colors duration-300">
                   <Expand size={15} />
                 </span>
               </div>

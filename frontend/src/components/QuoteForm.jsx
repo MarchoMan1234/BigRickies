@@ -11,7 +11,7 @@ const EMPTY = { name: "", phone: "", email: "", suburb: "", service: "", propert
 const Field = ({ label, id, children, required }) => (
   <label className="block">
     <span className="block font-mono text-[10px] uppercase tracking-[0.25em] text-slate-400 mb-2">
-      {label} {required && <span className="text-orange">*</span>}
+      {label} {required && <span className="text-brand-light">*</span>}
     </span>
     {children}
   </label>
@@ -48,19 +48,19 @@ export const QuoteForm = ({ preselectedService }) => {
 
   return (
     <section id="quote" data-testid="quote-section" className="relative py-24 sm:py-32 overflow-hidden">
-      <div className="absolute right-0 top-0 w-[55%] h-full bg-orange/[0.04] -skew-x-6 translate-x-1/4 pointer-events-none" />
+      <div className="absolute right-0 top-0 w-[55%] h-full bg-brand/[0.04] -skew-x-6 translate-x-1/4 pointer-events-none" />
       <div className="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <div className="lg:col-span-5 lg:sticky lg:top-28">
           <Reveal y={16} className="eyebrow mb-4">Free, fixed-price quote</Reveal>
           <h2 className="h-display text-5xl sm:text-6xl lg:text-7xl text-white">
-            <SplitLines lines={["Let's get", "your place", <><span className="text-orange">sorted.</span></>]} />
+            <SplitLines lines={["Let's get", "your place", <><span className="text-brand-light">sorted.</span></>]} />
           </h2>
           <Reveal delay={0.25} className="mt-8 text-slate-400 leading-relaxed max-w-md">
             Fill this in and Rickie will call or text you back — usually within the hour during work hours, always within 24. Prefer to talk now?
           </Reveal>
           <Reveal delay={0.35} className="mt-6">
             <a href={`tel:${BUSINESS.phoneRaw}`} className="inline-flex items-center gap-3 group" data-testid="quote-call-link">
-              <span className="grid place-items-center w-12 h-12 rounded-full bg-orange text-ink group-hover:scale-110 transition-transform duration-300">
+              <span className="grid place-items-center w-12 h-12 rounded-full bg-brand text-white group-hover:scale-110 transition-transform duration-300">
                 <Phone size={20} strokeWidth={2.5} />
               </span>
               <span className="font-display font-black text-3xl sm:text-4xl text-white tracking-tight">{BUSINESS.phone}</span>
@@ -71,7 +71,7 @@ export const QuoteForm = ({ preselectedService }) => {
 
         <Reveal delay={0.15} className="lg:col-span-7">
           <div className="relative bg-panel/90 border border-white/10 rounded-2xl p-6 sm:p-10 shadow-[0_40px_80px_rgba(0,0,0,0.4)]">
-            <div className="absolute -top-px left-10 right-10 h-px bg-gradient-to-r from-transparent via-orange to-transparent" />
+            <div className="absolute -top-px left-10 right-10 h-px bg-gradient-to-r from-transparent via-brand to-transparent" />
             <AnimatePresence mode="wait">
               {done ? (
                 <motion.div
@@ -82,7 +82,7 @@ export const QuoteForm = ({ preselectedService }) => {
                   className="text-center py-10"
                   data-testid="quote-success"
                 >
-                  <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.15, type: "spring", stiffness: 200, damping: 14 }} className="mx-auto grid place-items-center w-20 h-20 rounded-full bg-orange text-ink mb-6">
+                  <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.15, type: "spring", stiffness: 200, damping: 14 }} className="mx-auto grid place-items-center w-20 h-20 rounded-full bg-brand text-white mb-6">
                     <CheckCircle2 size={40} strokeWidth={2.5} />
                   </motion.div>
                   <h3 className="h-display text-4xl text-white mb-3">Too easy, {done.name.split(" ")[0]}.</h3>
@@ -126,7 +126,7 @@ export const QuoteForm = ({ preselectedService }) => {
                           onClick={() => setForm((f) => ({ ...f, property_type: t }))}
                           data-testid={`quote-form-property-${t.toLowerCase()}`}
                           className={`py-3.5 rounded-md border font-display font-bold uppercase tracking-wider text-sm transition-colors duration-200 ${
-                            form.property_type === t ? "bg-orange border-orange text-ink" : "bg-ink/70 border-white/10 text-slate-300 hover:border-white/30"
+                            form.property_type === t ? "bg-brand border-brand text-white" : "bg-ink/70 border-white/10 text-slate-300 hover:border-white/30"
                           }`}
                         >
                           {t}

@@ -26,9 +26,9 @@ export const Navbar = () => {
         scrolled || open ? "bg-ink/85 backdrop-blur-xl border-b border-white/10" : "bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-[88px] sm:h-[96px] flex items-center justify-between gap-6">
         <button onClick={() => go("top")} data-testid="nav-logo" className="flex items-center gap-3 group">
-          <img src="/logo.jpg" alt="Big Rickie's Pressure Washing & External Cleaning" className="h-16 w-auto mix-blend-screen group-hover:scale-105 transition-transform duration-300" data-testid="nav-logo-img" />
+          <img src="/logo.png" alt="Big Rickie's Pressure Washing & External Cleaning" className="h-[76px] sm:h-[84px] w-auto group-hover:scale-105 transition-transform duration-300" data-testid="nav-logo-img" />
         </button>
 
         <nav className="hidden lg:flex items-center gap-8">
@@ -37,7 +37,7 @@ export const Navbar = () => {
               key={l.href}
               onClick={() => go(l.href)}
               data-testid={`nav-link-${l.href}`}
-              className="relative font-display font-bold uppercase tracking-wider text-sm text-slate-300 hover:text-white transition-colors duration-200 after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-orange hover:after:w-full after:transition-[width] after:duration-300"
+              className="relative font-display font-bold uppercase tracking-wider text-sm text-slate-300 hover:text-white transition-colors duration-200 after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-brand hover:after:w-full after:transition-[width] after:duration-300"
             >
               {l.label}
             </button>
@@ -50,9 +50,9 @@ export const Navbar = () => {
             data-testid="nav-phone-link"
             className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 rounded-full pl-2 pr-4 py-1.5 transition-colors duration-200"
           >
-            <span className="relative grid place-items-center w-8 h-8 rounded-full bg-orange text-ink">
+            <span className="relative grid place-items-center w-8 h-8 rounded-full bg-brand text-white">
               <Phone size={15} strokeWidth={2.5} />
-              <span className="absolute inset-0 rounded-full bg-orange animate-pulse-ring" />
+              <span className="absolute inset-0 rounded-full bg-brand animate-pulse-ring" />
             </span>
             <span className="font-display font-extrabold text-white tracking-wide text-base sm:text-lg">{BUSINESS.phone}</span>
           </a>
@@ -84,7 +84,7 @@ export const Navbar = () => {
                   transition={{ delay: 0.05 * i }}
                   onClick={() => go(l.href)}
                   data-testid={`mobile-nav-link-${l.href}`}
-                  className="text-left font-display font-extrabold uppercase text-3xl text-white py-2 hover:text-orange transition-colors"
+                  className="text-left font-display font-extrabold uppercase text-3xl text-white py-2 hover:text-brand-light transition-colors"
                 >
                   {l.label}
                 </motion.button>
