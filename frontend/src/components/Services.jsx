@@ -1,0 +1,66 @@
+import { motion } from "framer-motion";
+import { ArrowUpRight, Check } from "lucide-react";
+import { SERVICES } from "@/data/site";
+import { SectionHeader, EASE } from "@/components/motion/Reveal";
+
+const ServiceCard = ({ s, i, onBook }) => {
+  const Icon = s.icon;
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-8% 0px" }}
+      transition={{ duration: 0.8, delay: (i % 3) * 0.1, ease: EASE }}
+      whileHover={{ y: -6 }}
+      className="group relative flex flex-col bg-panel/80 border border-white/10 hover:border-orange/50 rounded-xl p-6 sm:p-8 transition-[border-color,box-shadow] duration-300 hover:shadow-[0_20px_50px_rgba(255,85,0,0.12)] overflow-hidden"
+      data-testid={`service-card-${i + 1}`}
+    >
+      <div className="absolute -right-6 -top-8 font-display font-black text-[7rem] leading-none text-white/[0.035] group-hover:text-orange/10 transition-colors duration-500 select-none">
+        {String(i + 1).padStart(2, "0")}
+      </div>
+      <div className="flex items-start justify-between mb-6">
+        <span className="grid place-items-center w-12 h-12 rounded-md bg-orange/10 border border-orange/30 text-orange group-hover:bg-orange group-hover:text-ink transition-colors duration-300">
+          <Icon size={22} strokeWidth={2.2} />
+        </span>
+        <span className="font-mono text-xs text-slate-500 tracking-widest">{String(i + 1).padStart(2, "0")} / 09</span>
+      </div>
+      <h3 className="font-display font-extrabold uppercase tracking-tight text-2xl text-white mb-3">{s.title}</h3>
+      <p className="text-slate-400 text-sm leading-relaxed mb-6">{s.blurb}</p>
+      <ul className="space-y-2 mb-8 flex-1">
+        {s.features.map((f) => (
+          <li key={f} className="flex items-center gap-2.5 text-sm text-slate-300">
+            <Check size={14} className="text-orange shrink-0" strokeWidth={3} /> {f}
+          </li>
+        ))}
+      </ul>
+      <button
+        onClick={() => onBook(s.title)}
+        data-testid={`service-book-btn-${i + 1}`}
+        className="inline-flex items-center gap-2 font-display font-bold uppercase tracking-wider text-sm text-white group/btn"
+      >
+        Book this service
+        <span className="grid place-items-center w-7 h-7 rounded-full border border-white/20 group-hover/btn:bg-orange group-hover/btn:border-orange group-hover/btn:text-ink transition-colors duration-300">
+          <ArrowUpRight size={14} />
+        </span>
+      </button>
+    </motion.article>
+  );
+};
+
+export const Services = ({ onBook }) => (
+  <section id="services" data-testid="services-section" className="relative py-24 sm:py-32 bg-ink2/60">
+    <div className="max-w-7xl mx-auto px-5 sm:px-8">
+      <SectionHeader
+        id="services"
+        eyebrow="What we do"
+        lines={["Nine services.", <>One <span className="text-orange">standard.</span></>]}
+        right="From a quick driveway blast to a full exterior restoration, every job gets the right method, the right pressure and the right chemistry for the surface."
+      />
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        {SERVICES.map((s, i) => (
+          <ServiceCard key={s.id} s={s} i={i} onBook={onBook} />
+        ))}
+      </div>
+    </div>
+  </section>
+);

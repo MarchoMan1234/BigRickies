@@ -1,0 +1,114 @@
+{
+  "project_name": "Big Rickie's Pressure Washing & External Cleaning",
+  "app_type": "landing_page",
+  "target_audience": "Residential homeowners, commercial property owners, real estate agents, and facility managers in Bendigo & surrounding Victoria regions looking for high-pressure & soft-wash restoration.",
+  "archetype": "The Performance Pro / Bold Tradie Premium",
+  "theme": "dark",
+  "business_details": {
+    "name": "Big Rickie's Pressure Washing & External Cleaning",
+    "location": "Flora Hill, Bendigo, VIC 3550",
+    "phone": "0451 463 990",
+    "phone_raw": "0451463990",
+    "rating": "5.0",
+    "review_count": 6,
+    "service_areas": [
+      "Flora Hill",
+      "Bendigo CBD",
+      "Strathdale",
+      "Kennington",
+      "Epsom",
+      "Golden Square",
+      "Eaglehawk",
+      "Strathfieldsaye",
+      "Kangaroo Flat",
+      "Spring Gully",
+      "White Hills",
+      "California Gully",
+      "Huntly",
+      "Maiden Gully"
+    ]
+  },
+  "typography": {
+    "headings": {
+      "font_family": "'Barlow Condensed', 'Chivo', 'Syne', sans-serif",
+      "weight": "800 / 900",
+      "casing": "UPPERCASE",
+      "tracking": "tracking-tight",
+      "h1_hero": "text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-[0.95]",
+      "h2_section": "text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-tight",
+      "h3_card": "text-xl sm:text-2xl font-bold uppercase tracking-snug"
+    },
+    "body": {
+      "font_family": "'Plus Jakarta Sans', 'Inter', sans-serif",
+      "weights": "400 (Regular), 500 (Medium), 600 (Semi-Bold)",
+      "classes": "text-base text-slate-300 leading-relaxed"
+    },
+    "mono_specs": {
+      "font_family": "'JetBrains Mono', monospace",
+      "classes": "text-xs uppercase tracking-widest text-amber-400 font-mono"
+    }
+  },
+  "colors": {
+    "background_primary": "#0A0F1D",
+    "background_secondary": "#111827",
+    "background_card": "#161F33",
+    "text_main": "#F8FAFC",
+    "text_muted": "#94A3B8",
+    "brand_accent_primary": "#FF5500",
+    "brand_accent_hover": "#E04800",
+    "brand_glow_cyan": "#00F0FF",
+    "brand_gold_star": "#F59E0B",
+    "border_subtle": "rgba(255, 255, 255, 0.08)",
+    "border_active": "rgba(255, 85, 0, 0.4)"
+  },
+  "surface_styles": {
+    "header_nav": "bg-[#0A0F1D]/80 backdrop-blur-xl border-b border-white/10 z-50 sticky top-0",
+    "cards": "bg-[#161F33]/90 border border-white/10 rounded-xl p-6 sm:p-8 transition-all hover:border-[#FF5500]/50 hover:shadow-[0_10px_30px_rgba(255,85,0,0.15)]",
+    "cta_button_primary": "bg-[#FF5500] hover:bg-[#E04800] text-white font-extrabold uppercase tracking-wider px-8 py-4 rounded-lg shadow-[0_0_20px_rgba(255,85,0,0.4)] transition-all hover:scale-[1.02] active:scale-[0.98]",
+    "cta_button_secondary": "bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold uppercase tracking-wider px-6 py-4 rounded-lg transition-all",
+    "hero_overlay": "bg-gradient-to-r from-[#0A0F1D] via-[#0A0F1D]/85 to-transparent"
+  },
+  "key_features_and_sections": [
+    "Sticky Header with emergency phone call-out pill, navigation links, and Free Quote modal trigger",
+    "Kinetic Hero Section with masked line-by-line reveal, phone CTA, 5.0 Google rating pill, and instant quote jump",
+    "Editorial Marquee Banner with smooth infinite scrolling text",
+    "Manifesto / Stats counter grid (100% Satisfaction, 5.0 Google Rating, Fast 24h Response, Commercial Grade Equipment)",
+    "Interactive Before / After Image Comparison Slider with drag handle",
+    "9 Service Cards with detailed feature lists, icon badges, and direct 'Book This Service' triggers",
+    "Interactive Free Quote Calculator & Lead Capture Form saving directly to MongoDB",
+    "Google Verified Reviews section featuring real 5.0 star feedback",
+    "Bendigo & Surrounding Service Area Grid with suburban locator search",
+    "FAQ Accordion section addressing price, safety, soft washing vs pressure washing, and rain policies",
+    "Admin Dashboard Page (/admin) for Big Rickie to view, search, filter, and mark quote requests as contacted or scheduled",
+    "Footer with full contact details, ABN placeholder, service list links, and emergency trade badge"
+  ],
+  "image_urls": {
+    "hero_background": "https://images.unsplash.com/photo-1707897283727-31befe824066?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwyfHxwcmVzc3VyZSUyMHdhc2hpbmclMjBob3VzZSUyMHNvZnQlMjB3YXNoJTIwY2xlYW5pbmd8ZW58MHx8fHwxNzg5NjMyNzg5fDA&ixlib=rb-4.1.0&q=85",
+    "pressure_washing_driveway": "https://images.unsplash.com/photo-1788457702510-56823cfeff06?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwzfHxwcmVzc3VyZSUyMHdhc2hpbmclMjBob3VzZSUyMHNvZnQlMjB3YXNoJTIwY2xlYW5pbmd8ZW58MHx8fHwxNzg5NjMyNzg5fDA&ixlib=rb-4.1.0&q=85",
+    "solar_panel_cleaning": "https://images.pexels.com/photos/33379364/pexels-photo-33379364.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "roof_gutter_cleaning": "https://images.pexels.com/photos/38867780/pexels-photo-38867780.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "soft_house_wash": "https://images.unsplash.com/photo-1605146768851-eda79da39897?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHszfHxwcmVzc3VyZSUyMHdhc2hpbmclMjBkcml2ZXdheSUyMGNsZWFuaW5nfGVufDB8fHx8MTc4OTYzMjc4Mnww&ixlib=rb-4.1.0&q=85",
+    "vehicle_fleet_wash": "https://images.pexels.com/photos/4876639/pexels-photo-4876639.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "window_cleaning": "https://images.unsplash.com/photo-1720478664465-4dc6c66e4f6a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHw0fHxwcmVzc3VyZSUyMHdhc2hpbmclMjBkcml2ZXdheSUyMGNsZWFuaW5nfGVufDB8fHx8MTc4OTYzMjc4Mnww&ixlib=rb-4.1.0&q=85",
+    "rickie_tradie_action": "https://images.unsplash.com/photo-1707897283710-4beef9a1b066?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwxfHxwcmVzc3VyZSUyMHdhc2hpbmclMjBob3VzZSUyMHNvZnQlMjB3YXNoJTIwY2xlYW5pbmd8ZW58MHx8fHwxNzg5NjMyNzg5fDA&ixlib=rb-4.1.0&q=85"
+  },
+  "testing_attributes": {
+    "rule": "Every button, link, form input, modal trigger, card, tab, and rating item MUST include data-testid attribute in kebab-case.",
+    "examples": {
+      "phone_link": "data-testid=\"nav-phone-link\"",
+      "hero_quote_btn": "data-testid=\"hero-get-quote-btn\"",
+      "quote_form_name": "data-testid=\"quote-form-name-input\"",
+      "quote_form_submit": "data-testid=\"quote-form-submit-btn\"",
+      "service_card_prefix": "data-testid=\"service-card-1\"",
+      "admin_login_btn": "data-testid=\"admin-login-btn\""
+    }
+  },
+  "instructions_to_main_agent": [
+    "Use framer-motion for line-by-line hero reveal, scroll trigger card fades, and micro-hover states.",
+    "Include lenis smooth scrolling for premium weight and inertia.",
+    "Ensure the quote form POSTs to /api/quotes and handles success with a confirmation modal or toast notification.",
+    "Ensure all phone buttons open tel:0451463990.",
+    "Implement the /admin route with simple passcode auth (e.g., 'rickie2026') to view all saved quote submissions with filter by status.",
+    "Maintain strict data-testid tags across all interactive UI elements."
+  ]
+}
