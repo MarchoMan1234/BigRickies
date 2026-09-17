@@ -1,0 +1,35 @@
+# Big Rickie's Pressure Washing & External Cleaning — PRD
+
+## Original problem statement
+Professional, modern, high-converting website for a local Australian exterior cleaning business in Bendigo, VIC. Goal: generate phone calls and free quote enquiries. Awwwards-level "bold tradie premium" design (dark navy #0A0F1D + high-vis orange #FF5500), framer-motion scroll reveals/micro-interactions, Lenis smooth scrolling, kinetic masked-line hero with parallax/3D moment, editorial marquee, numbered manifesto chapters, clipped photo frames.
+
+## User choices
+- Visual style: Bold tradie premium (dark navy/charcoal + orange/yellow)
+- Quote form saves to DB; email notifications SKIPPED for now (Resend can be added later)
+- Admin passcode: `rickiespressurewashing2026`
+- Business: Flora Hill, Bendigo VIC 3550 · 0451 463 990 · 5.0 Google (6 reviews)
+
+## Architecture
+- Frontend: React 19 + Tailwind + framer-motion 11 + lenis 1.3 + sonner. `src/pages/Home.jsx`, `src/pages/Admin.jsx`, components in `src/components/`, content in `src/data/site.js`, API client `src/lib/api.js`, scroll helper `src/lib/scroll.js` (uses `window.__lenis`).
+- Backend: FastAPI `backend/server.py`, MongoDB collection `quotes`. `ADMIN_PASSCODE` in backend/.env.
+- Endpoints: `POST /api/quotes`, `POST /api/admin/login`, `GET /api/admin/quotes?status=`, `PATCH /api/admin/quotes/{id}/status`, `DELETE /api/admin/quotes/{id}` (admin routes require header `X-Admin-Passcode`).
+- Quote schema: id (uuid), name, phone, email?, suburb, service, property_type, message?, status (new|contacted|scheduled|completed|closed), created_at.
+
+## Implemented (Sept 2026 — session 2)
+- Kinetic hero (masked line reveal, parallax bg, mouse-tilt 3D clipped photo frame, floating cards), rating pill, tel CTAs
+- Orange + dark editorial marquees
+- Manifesto: numbered chapters 01–03, clipped image, animated stat counters
+- 9 service cards with "Book this service" → scrolls to quote form + pre-selects service
+- Before/after drag comparison sliders (x3, stock images with simulated "before" filter)
+- Reviews grid (placeholder testimonials — replace with real Google reviews)
+- Service area: Google Maps embed (Flora Hill) + searchable suburb chips
+- FAQ accordion (7 Qs), Quote form (validation, success state, sonner toasts), Footer, mobile sticky call bar
+- /admin: passcode login, list/filter/search leads, change status, delete, logout
+- Tested: testing agent iteration_1 — all backend + frontend flows pass
+
+## Backlog
+- P1: Resend email notification on new quote (needs API key + recipient email)
+- P1: Replace stock/placeholder imagery and testimonials with Rickie's real photos & Google reviews; real ABN in footer
+- P2: SEO meta/OG tags per section, sitemap, Google Business embed
+- P2: Admin: notes per lead, CSV export
+- P2: Quote price estimator (sqm-based rough range)
