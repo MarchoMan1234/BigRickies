@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 
@@ -8,10 +8,10 @@ export const LOGO_BLUE = "#141c5d";
 export const IntroSplash = ({ targetRef, onDone }) => {
   const [target, setTarget] = useState(null);
   const [gone, setGone] = useState(false);
-  const finish = () => {
+  const finish = useCallback(() => {
     setGone(true);
     onDone?.();
-  };
+  }, [onDone]);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -20,7 +20,7 @@ export const IntroSplash = ({ targetRef, onDone }) => {
       else finish();
     }, 1100);
     return () => clearTimeout(t);
-  }, [targetRef]);
+  }, [targetRef, finish]);
 
   const vw = window.innerWidth;
   const vh = window.innerHeight;

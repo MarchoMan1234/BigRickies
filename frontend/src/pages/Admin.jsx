@@ -17,7 +17,6 @@ const STATUS_STYLE = {
   completed: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40",
   closed: "bg-white/10 text-slate-400 border border-white/10",
 };
-const KEY = "rickie_admin_passcode";
 
 const Login = ({ onSuccess }) => {
   const [code, setCode] = useState("");
@@ -30,7 +29,6 @@ const Login = ({ onSuccess }) => {
     setLoading(true);
     try {
       await adminLogin(code);
-      sessionStorage.setItem(KEY, code);
       onSuccess(code);
     } catch (err) {
       const detail = err?.response?.data?.detail;
@@ -257,10 +255,7 @@ const Dashboard = ({ passcode, onLogout }) => {
 };
 
 export default function Admin() {
-  const [passcode, setPasscode] = useState(() => sessionStorage.getItem(KEY) || "");
-  const logout = useCallback(() => {
-    sessionStorage.removeItem(KEY);
-    setPasscode("");
-  }, []);
+  const [passcode, setPasscode] = useState("");
+  const logout = useCallback(() => setPasscode(""), []);
   return passcode ? <Dashboard passcode={passcode} onLogout={logout} /> : <Login onSuccess={setPasscode} />;
 }

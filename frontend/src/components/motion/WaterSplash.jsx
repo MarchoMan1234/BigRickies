@@ -96,7 +96,7 @@ export const WaterSplash = ({ originRef, delay: initialDelay = 0.5, life: fullLi
     const spray = makeDrops({ n: 70, ox: origin.x, oy: origin.y, minSpeed: reach * 0.35, maxSpeed: reach * 0.85, angleFrom: 0, angleTo: 360, g: 600, T: 2, minSize: 7, maxSize: 20, delay: delay + 0.05 });
     const mist = Array.from({ length: 14 }, (_, i) => ({ id: i, x: rand(-160, 160), y: rand(-220, -30), s: rand(50, 130), d: delay + rand(0, 0.2) }));
     return { crown, spray, mist };
-  }, [origin, delay, trigger, mini]);
+  }, [origin, delay, mini]);
 
   if (!origin || !parts) return null;
 
@@ -114,7 +114,7 @@ export const WaterSplash = ({ originRef, delay: initialDelay = 0.5, life: fullLi
           />
           {[0, 0.12, 0.26].map((off, i) => (
             <motion.span
-              key={i}
+              key={`ring-${off}`}
               className="absolute rounded-full"
               style={{ left: origin.x, top: origin.y, translateX: "-50%", translateY: "-50%", border: `${5 - i}px solid rgba(155,224,255,${0.85 - i * 0.2})`, boxShadow: "0 0 30px rgba(107,188,253,0.5)" }}
               initial={{ width: 30, height: 30, opacity: 1 }}

@@ -48,8 +48,8 @@ export const playSpraySound = () => {
       osc.start(t);
       osc.stop(t + 0.2);
     }
-  } catch {
-    /* audio unsupported */
+  } catch (err) {
+    console.warn("Splash sound unavailable:", err);
   }
 };
 

@@ -28,7 +28,7 @@ export const SplitLines = ({ lines, className = "", lineClassName = "", delay = 
     {...(onMount ? { animate: "visible" } : { whileInView: "visible", viewport: { once: true, margin: "-10% 0px" } })}
   >
     {lines.map((line, i) => (
-      <span key={i} className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
+      <span key={`line-${i}-${typeof line === "string" ? line : "node"}`} className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
         <motion.span className={`block ${lineClassName}`} variants={lineVariants} custom={{ delay, index: i, stagger }}>
           {line}
         </motion.span>

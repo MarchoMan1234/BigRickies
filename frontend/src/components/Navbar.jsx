@@ -8,22 +8,107 @@ import { WaterSplash } from "@/components/motion/WaterSplash";
 import { IntroSplash } from "@/components/motion/IntroSplash";
 import { useSplashSound, useFirstClickSplash } from "@/lib/sound";
 
-export const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+const NavLogo = ({ onClick }) => {
   const logoRef = useRef(null);
+  const lastSpurt = useRef(0);
   const [splash, setSplash] = useState(0);
   const [spurt, setSpurt] = useState(0);
   const [introDone, setIntroDone] = useState(false);
-  const lastSpurt = useRef(0);
-  const [soundOn, toggleSound] = useSplashSound();
-  const onLogoHover = () => {
+  useFirstClickSplash(useCallback(() => setSplash((n) => n + 1), []));
+
+  const onHover = () => {
     const now = Date.now();
     if (!introDone || now - lastSpurt.current < 900) return;
     lastSpurt.current = now;
     setSpurt((n) => n + 1);
   };
-  useFirstClickSplash(useCallback(() => setSplash((n) => n + 1), []));
+
+  return (
+    <button onClick={onClick} onMouseEnter={onHover} data-testid="nav-logo" className="relative flex items-center gap-3 group">
+      <IntroSplash targetRef={logoRef} onDone={() => setIntroDone(true)} />
+      {introDone && <WaterSplash originRef={logoRef} delay={0.15} trigger={splash} />}
+      {spurt > 0 && <WaterSplash mini originRef={logoRef} trigger={spurt} />}
+      <motion.img
+        ref={logoRef}
+        src="/banner-logo.png"
+        alt="Big Rickie's Pressure Washing & External Cleaning"
+        className="relative h-[58px] sm:h-[96px] w-auto drop-shadow-[0_0_18px_rgba(107,188,253,0.35)]"
+        initial={{ opacity: 0 }}
+        animate={introDone ? { opacity: 1, scale: [1, 1.06, 1] } : { opacity: 0 }}
+        transition={{ duration: 0.6, ease: EASE }}
+        whileHover={{ scale: 1.04 }}
+        data-testid="nav-logo-img"
+      />
+    </button>
+  );
+};
+
+const SoundToggle = () => {
+  const [soundOn, toggleSound] = useSplashSound();
+  return (
+    <button
+      onClick={toggleSound}
+      data-testid="nav-sound-toggle"
+      aria-label={soundOn ? "Mute splash sound" : "Enable splash sound"}
+      title={soundOn ? "Splash sound on" : "Splash sound off"}
+      className={`grid place-items-center w-10 h-10 rounded-full border transition-colors ${soundOn ? "border-brand-light/50 text-brand-light bg-brand/10" : "border-white/15 text-slate-500 hover:text-white"}`}
+    >
+      {soundOn ? <Volume2 size={16} /> : <VolumeX size={16} />}
+    </button>
+  );
+};
+
+const PhoneLink = () => (
+  <a
+    href={`tel:${BUSINESS.phoneRaw}`}
+    data-testid="nav-phone-link"
+    className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 rounded-full pl-1.5 pr-3 sm:pr-4 py-1.5 transition-colors duration-200"
+  >
+    <span className="relative grid place-items-center w-8 h-8 rounded-full bg-brand text-white">
+      <Phone size={15} strokeWidth={2.5} />
+      <span className="absolute inset-0 rounded-full bg-brand animate-pulse-ring" />
+    </span>
+    <span className="font-display font-extrabold text-white tracking-wide text-sm sm:text-lg whitespace-nowrap">{BUSINESS.phone}</span>
+  </a>
+);
+
+const MobileMenu = ({ open, go }) => (
+  <AnimatePresence>
+    {open && (
+      <motion.nav
+        data-testid="mobile-menu"
+        initial={{ height: 0, opacity: 0 }}
+        animate={{ height: "auto", opacity: 1 }}
+        exit={{ height: 0, opacity: 0 }}
+        transition={{ duration: 0.35, ease: EASE }}
+        className="lg:hidden overflow-hidden border-t border-white/10"
+      >
+        <div className="px-5 py-6 flex flex-col gap-1">
+          {NAV_LINKS.map((l, i) => (
+            <motion.button
+              key={l.href}
+              initial={{ x: -20, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ delay: 0.05 * i }}
+              onClick={() => go(l.href)}
+              data-testid={`mobile-nav-link-${l.href}`}
+              className="text-left font-display font-extrabold uppercase text-3xl text-white py-2 hover:text-brand-light transition-colors"
+            >
+              {l.label}
+            </motion.button>
+          ))}
+          <button onClick={() => go("quote")} data-testid="mobile-nav-quote-btn" className="btn-gold mt-4">
+            Get a free quote
+          </button>
+        </div>
+      </motion.nav>
+    )}
+  </AnimatePresence>
+);
+
+export const Navbar = () => {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 40));
 
@@ -43,22 +128,7 @@ export const Navbar = () => {
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 h-[104px] sm:h-[120px] flex items-center justify-between gap-6">
-        <button onClick={() => go("top")} onMouseEnter={onLogoHover} data-testid="nav-logo" className="relative flex items-center gap-3 group">
-          <IntroSplash targetRef={logoRef} onDone={() => setIntroDone(true)} />
-          {introDone && <WaterSplash originRef={logoRef} delay={0.15} trigger={splash} />}
-          {spurt > 0 && <WaterSplash mini originRef={logoRef} trigger={spurt} />}
-          <motion.img
-            ref={logoRef}
-            src="/banner-logo.png"
-            alt="Big Rickie's Pressure Washing & External Cleaning"
-            className="relative h-[58px] sm:h-[96px] w-auto drop-shadow-[0_0_18px_rgba(107,188,253,0.35)]"
-            initial={{ opacity: 0 }}
-            animate={introDone ? { opacity: 1, scale: [1, 1.06, 1] } : { opacity: 0 }}
-            transition={{ duration: 0.6, ease: EASE }}
-            whileHover={{ scale: 1.04 }}
-            data-testid="nav-logo-img"
-          />
-        </button>
+        <NavLogo onClick={() => go("top")} />
 
         <nav className="hidden lg:flex items-center gap-8">
           {NAV_LINKS.map((l) => (
@@ -74,26 +144,8 @@ export const Navbar = () => {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href={`tel:${BUSINESS.phoneRaw}`}
-            data-testid="nav-phone-link"
-            className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 rounded-full pl-1.5 pr-3 sm:pr-4 py-1.5 transition-colors duration-200"
-          >
-            <span className="relative grid place-items-center w-8 h-8 rounded-full bg-brand text-white">
-              <Phone size={15} strokeWidth={2.5} />
-              <span className="absolute inset-0 rounded-full bg-brand animate-pulse-ring" />
-            </span>
-            <span className="font-display font-extrabold text-white tracking-wide text-sm sm:text-lg whitespace-nowrap">{BUSINESS.phone}</span>
-          </a>
-          <button
-            onClick={toggleSound}
-            data-testid="nav-sound-toggle"
-            aria-label={soundOn ? "Mute splash sound" : "Enable splash sound"}
-            title={soundOn ? "Splash sound on" : "Splash sound off"}
-            className={`grid place-items-center w-10 h-10 rounded-full border transition-colors ${soundOn ? "border-brand-light/50 text-brand-light bg-brand/10" : "border-white/15 text-slate-500 hover:text-white"}`}
-          >
-            {soundOn ? <Volume2 size={16} /> : <VolumeX size={16} />}
-          </button>
+          <PhoneLink />
+          <SoundToggle />
           <button onClick={() => go("quote")} data-testid="nav-quote-btn" className="hidden md:inline-flex btn-gold !py-2.5 !px-5 !text-base">
             Free Quote
           </button>
@@ -102,38 +154,7 @@ export const Navbar = () => {
           </button>
         </div>
       </div>
-
-      <AnimatePresence>
-        {open && (
-          <motion.nav
-            data-testid="mobile-menu"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: EASE }}
-            className="lg:hidden overflow-hidden border-t border-white/10"
-          >
-            <div className="px-5 py-6 flex flex-col gap-1">
-              {NAV_LINKS.map((l, i) => (
-                <motion.button
-                  key={l.href}
-                  initial={{ x: -20, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ delay: 0.05 * i }}
-                  onClick={() => go(l.href)}
-                  data-testid={`mobile-nav-link-${l.href}`}
-                  className="text-left font-display font-extrabold uppercase text-3xl text-white py-2 hover:text-brand-light transition-colors"
-                >
-                  {l.label}
-                </motion.button>
-              ))}
-              <button onClick={() => go("quote")} data-testid="mobile-nav-quote-btn" className="btn-gold mt-4">
-                Get a free quote
-              </button>
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+      <MobileMenu open={open} go={go} />
     </motion.header>
   );
 };

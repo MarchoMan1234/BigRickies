@@ -20,7 +20,7 @@ export const FAQ = () => (
       <div className="lg:col-span-8">
         <AccordionPrimitive.Root type="single" collapsible className="border-t border-white/10" data-testid="faq-accordion">
           {FAQS.map((f, i) => (
-            <Reveal key={i} delay={i * 0.05} y={20}>
+            <Reveal key={f.q} delay={i * 0.05} y={20}>
               <AccordionPrimitive.Item value={`faq-${i}`} className="border-b border-white/10 group" data-testid={`faq-item-${i + 1}`}>
                 <AccordionPrimitive.Header>
                   <AccordionPrimitive.Trigger

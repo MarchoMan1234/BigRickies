@@ -3,10 +3,11 @@ import { Star, Quote } from "lucide-react";
 import { REVIEWS, BUSINESS } from "@/data/site";
 import { SectionHeader, Reveal, EASE } from "@/components/motion/Reveal";
 
+const STAR_KEYS = ["one", "two", "three", "four", "five"];
 const Stars = () => (
   <span className="flex gap-0.5">
-    {[...Array(5)].map((_, i) => (
-      <Star key={i} size={14} className="fill-gold text-gold" />
+    {STAR_KEYS.map((k) => (
+      <Star key={k} size={14} className="fill-gold text-gold" />
     ))}
   </span>
 );

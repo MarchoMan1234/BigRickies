@@ -158,7 +158,7 @@ const PhotoTile = ({ photo, onRemove, onRestore, onEdit, editing, onStartEdit, o
   </motion.li>
 );
 
-export const AdminGallery = ({ passcode }) => {
+const useAdminGallery = (passcode) => {
   const [uploaded, setUploaded] = useState([]);
   const [hidden, setHidden] = useState([]);
   const [overrides, setOverrides] = useState({});
@@ -220,6 +220,11 @@ export const AdminGallery = ({ passcode }) => {
   ];
   const hiddenItems = GALLERY.filter((g) => hidden.includes(g.id)).map((g) => ({ ...g, builtin: true }));
 
+  return { live, hiddenItems, loading, adding, setAdding, editingId, setEditingId, remove, restore, edit, addUploaded: (p) => setUploaded((u) => [...u, p]) };
+};
+
+export const AdminGallery = ({ passcode }) => {
+  const { live, hiddenItems, loading, adding, setAdding, editingId, setEditingId, remove, restore, edit, addUploaded } = useAdminGallery(passcode);
   return (
     <div data-testid="admin-gallery">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
@@ -233,7 +238,7 @@ export const AdminGallery = ({ passcode }) => {
       </div>
 
       <AnimatePresence>
-        {adding && <UploadPanel passcode={passcode} onClose={() => setAdding(false)} onDone={(p) => { setUploaded((u) => [...u, p]); setAdding(false); }} />}
+        {adding && <UploadPanel passcode={passcode} onClose={() => setAdding(false)} onDone={(p) => { addUploaded(p); setAdding(false); }} />}
       </AnimatePresence>
 
       {loading ? (
