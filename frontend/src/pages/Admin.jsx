@@ -101,6 +101,8 @@ const QuoteRow = ({ q, onStatus, onDelete }) => (
       <div className="flex items-center gap-2 mb-1">
         <span className={`px-2 py-0.5 rounded font-mono text-[10px] uppercase tracking-widest ${STATUS_STYLE[q.status]}`} data-testid={`quote-status-badge-${q.id}`}>{q.status}</span>
         <span className="font-mono text-[10px] text-slate-500">{fmtDate(q.created_at)}</span>
+        {q.notified === true && <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[10px] uppercase tracking-widest bg-emerald-500/15 text-emerald-300 border border-emerald-500/30" data-testid={`quote-emailed-badge-${q.id}`}><Mail size={10} /> Emailed</span>}
+        {q.notified === false && <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[10px] uppercase tracking-widest bg-red-500/15 text-red-300 border border-red-500/30" data-testid={`quote-email-failed-badge-${q.id}`}><Mail size={10} /> Email failed</span>}
       </div>
       <div className="font-display font-extrabold uppercase text-xl text-white">{q.name}</div>
       <div className="text-xs text-slate-500">{q.property_type}</div>

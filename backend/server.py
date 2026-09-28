@@ -2,6 +2,8 @@ from fastapi import FastAPI, APIRouter, HTTPException, Header, Depends, UploadFi
 from fastapi.responses import Response
 from starlette.concurrency import run_in_threadpool
 from storage import init_storage, put_object, get_object
+from emailer import send_email, quote_notification_html
+import asyncio
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -46,6 +48,7 @@ class Quote(QuoteCreate):
     model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     status: QuoteStatus = "new"
+    notified: Optional[bool] = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
@@ -146,7 +149,26 @@ async def create_quote(payload: QuoteCreate):
     doc["created_at"] = doc["created_at"].isoformat()
     await db.quotes.insert_one(doc)
     logger.info("New quote enquiry from %s (%s)", quote.name, quote.service)
+    asyncio.create_task(notify_new_quote(doc))
     return quote
+
+
+async def notify_new_quote(doc: dict):
+    to = os.environ.get("NOTIFY_EMAIL")
+    if not to:
+        return
+    try:
+        email_id = await send_email(
+            to=to,
+            subject=f"New quote request: {doc['service']} — {doc['name']} ({doc['suburb']})",
+            html=quote_notification_html(doc),
+            reply_to=doc.get("email") or None,
+        )
+        await db.quotes.update_one({"id": doc["id"]}, {"$set": {"notified": True, "email_id": email_id}})
+        logger.info("Quote %s emailed to owner (%s)", doc["id"][:8], email_id)
+    except Exception as e:
+        await db.quotes.update_one({"id": doc["id"]}, {"$set": {"notified": False}})
+        logger.error("Quote notification email failed for %s: %s", doc["id"][:8], e)
 
 
 @api_router.post("/admin/login")
